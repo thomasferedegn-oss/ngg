@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 General Science - Comprehensive Interactive Quiz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Abyssinica+SIL&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .amharic-text {
+            font-family: 'Abyssinica SIL', 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Premium Glassmorphism & Shadows */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .correct-glow {
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+            border-color: rgb(34, 197, 94);
+        }
+        .incorrect-glow {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+            border-color: rgb(239, 68, 68);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-indigo-600 to-violet-600 text-white p-2.5 rounded-xl shadow-lg shadow-indigo-200">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Grade 8 General Science</h1>
+                    <p class="text-[10px] sm:text-xs font-semibold text-indigo-600">Addis Ababa City Administration Education Bureau</p>
+                </div>
+            </div>
+            
+            <div id="quiz-header-status" class="hidden flex items-center space-x-4">
+                <div class="hidden md:flex flex-col items-end text-xs">
+                    <span class="font-semibold text-slate-500" id="user-display-name">Guest Student</span>
+                    <span class="text-slate-400 font-mono" id="user-display-id">ID: 0000</span>
+                </div>
+                <div class="bg-slate-100 px-3.5 py-1.5 rounded-lg border border-slate-200/60 font-mono font-bold text-xs sm:text-sm text-slate-700">
+                    <span class="text-indigo-600" id="current-index-num">1</span>/120
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+        
+        <!-- SECTION 1: Welcome & Identification Screen -->
+        <div id="identification-screen" class="max-w-xl mx-auto w-full glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl shadow-slate-200/80 transform transition-all duration-500 hover:scale-[1.01]">
+            <div class="text-center mb-8">
+                <div class="inline-flex p-4 bg-indigo-50 text-indigo-600 rounded-2xl mb-4">
+                    <i class="fa-solid fa-file-signature text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-900">General Science Interactive Practice Exam</h2>
+                <p class="text-slate-500 text-sm mt-2">Prepared based on Addis Ababa City curriculum guidelines to assess your comprehensive science knowledge across all units.</p>
+            </div>
+
+            <form id="start-form" onsubmit="startQuiz(event)" class="space-y-6">
+                <div>
+                    <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Student Full Name</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <input type="text" id="student-name" required placeholder="Enter your full name" 
+                            class="pl-10 block w-full rounded-xl border border-slate-300 bg-white py-3.5 px-4 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="student-id" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Student ID / Roll Number</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-regular fa-id-card"></i>
+                        </span>
+                        <input type="text" id="student-id" required placeholder="Enter your student ID" 
+                            class="pl-10 block w-full rounded-xl border border-slate-300 bg-white py-3.5 px-4 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 transition-all">
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" 
+                        class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-sm py-4 px-6 rounded-xl hover:shadow-xl hover:shadow-indigo-200 transition-all flex items-center justify-center space-x-2">
+                        <span>Begin Scientific Journey</span>
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-8 border-t border-slate-100 pt-6 flex justify-between items-center text-xs text-slate-400">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-question text-indigo-500"></i> 120 Questions</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-certificate text-violet-500"></i> Auto-Grading & Explanations</span>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Interactive Active Quiz Dashboard -->
+        <div id="quiz-dashboard" class="hidden w-full flex flex-col lg:flex-row gap-6">
+            
+            <!-- Left Side: Interactive Question Body & Options -->
+            <div class="flex-grow max-w-3xl w-full flex flex-col gap-6">
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-100/80 transition-all duration-300">
+                    
+                    <!-- Top Action Row (Progress & Speaker Tools) -->
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600" id="unit-title">UNIT 1</span>
+                            <span class="text-xs text-slate-400 font-semibold" id="category-tag">Basics of Scientific Investigation</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <!-- Premium Voice Narrator Control -->
+                            <button onclick="toggleNarrator()" id="narrator-btn" title="Listen to question (British Narrator)"
+                                class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 text-indigo-600 hover:bg-indigo-50 transition-colors">
+                                <i class="fa-solid fa-volume-high text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Body -->
+                    <div class="mb-8">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug" id="question-text">
+                            A student stretches out their hand and measures the distance from the tip of the thumb to the tip of the little finger. Which indigenous Ethiopian unit of measurement is being used?
+                        </h3>
+                    </div>
+
+                    <!-- Multiple Choice Options -->
+                    <div class="space-y-4" id="options-container">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <!-- Instant Explanation Panel -->
+                    <div id="explanation-panel" class="hidden mt-8 p-5 rounded-2xl bg-indigo-50/50 border border-indigo-100/80 space-y-3 transform transition-all duration-300">
+                        <div class="flex items-center space-x-2 text-indigo-800">
+                            <i class="fa-solid fa-circle-info text-base"></i>
+                            <h4 class="font-bold text-xs uppercase tracking-wider">Concept Clarification / ዝርዝር ማብራሪያ</h4>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-slate-700 text-sm leading-relaxed" id="explanation-en"></p>
+                            <p class="text-indigo-900/90 text-sm leading-relaxed amharic-text" id="explanation-am"></p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center justify-between">
+                    <button onclick="prevQuestion()" id="back-btn" disabled
+                        class="px-5 py-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-xs sm:text-sm flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+
+                    <div class="flex items-center space-x-3">
+                        <button onclick="skipQuestion()" id="skip-btn"
+                            class="px-5 py-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-500 font-semibold text-xs sm:text-sm flex items-center space-x-2 transition-all">
+                            <span>Skip</span>
+                            <i class="fa-solid fa-angles-right"></i>
+                        </button>
+                        
+                        <button onclick="nextQuestion()" id="next-btn"
+                            class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center space-x-2 shadow-lg shadow-indigo-100 transition-all">
+                            <span>Next</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        
+                        <button onclick="showFinalSubmissionModal()" id="submit-btn" class="hidden px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:shadow-lg hover:shadow-green-100 text-white font-bold text-xs sm:text-sm flex items-center space-x-2 transition-all">
+                            <span>Review & Submit</span>
+                            <i class="fa-solid fa-circle-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Side Navigation Console -->
+            <aside class="w-full lg:w-72 flex flex-col gap-6">
+                
+                <!-- Quick Info Console Card -->
+                <div class="glass-panel rounded-3xl p-5 shadow-lg shadow-slate-100/80">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-line text-indigo-500"></i> Performance Status
+                    </h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Answered</span>
+                            <span class="text-xl font-black text-slate-800" id="answered-counter">0</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Skipped</span>
+                            <span class="text-xl font-black text-slate-800" id="skipped-counter">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Navigator Panel -->
+                <div class="glass-panel rounded-3xl p-5 shadow-lg shadow-slate-100/80">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-grip text-indigo-500"></i> Navigator Grid
+                        </h4>
+                        <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full" id="navigator-answered">0/120</span>
+                    </div>
+                    
+                    <!-- Question Grid List -->
+                    <div class="grid grid-cols-6 gap-1.5 max-h-56 overflow-y-auto pr-1" id="navigator-grid">
+                        <!-- Dynamic cells 1 to 120 -->
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-wide">
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-indigo-600 inline-block"></span> Current</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-emerald-500 inline-block"></span> Correct</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-red-500 inline-block"></span> Wrong</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-slate-300 inline-block"></span> Skipped</span>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- SECTION 3: Final Results & Teacher Summary Dashboard -->
+        <div id="results-screen" class="hidden max-w-4xl mx-auto w-full flex flex-col gap-8">
+            
+            <!-- Result Splash Card -->
+            <div class="glass-panel rounded-3xl p-8 sm:p-12 shadow-2xl shadow-indigo-100/80 text-center relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-48 h-48 bg-indigo-50 rounded-full -z-10"></div>
+                <div class="absolute -left-16 -bottom-16 w-48 h-48 bg-violet-50 rounded-full -z-10"></div>
+
+                <div class="inline-flex p-5 bg-emerald-50 text-emerald-600 rounded-3xl mb-6 shadow-inner">
+                    <i class="fa-solid fa-award text-4xl"></i>
+                </div>
+                
+                <h2 class="text-3xl font-extrabold text-slate-900 leading-tight">Interactive Quiz Completed!</h2>
+                <p class="text-slate-500 text-sm mt-2 max-w-md mx-auto">Great job completing the 120 questions. Your results and structural performance are logged below.</p>
+
+                <!-- Big Circular Score Display -->
+                <div class="my-8 inline-flex flex-col items-center justify-center p-8 bg-white border-8 border-slate-100 rounded-full shadow-lg">
+                    <span class="text-5xl sm:text-6xl font-black text-indigo-600" id="final-score-display">0</span>
+                    <span class="text-slate-400 text-xs uppercase tracking-wider font-extrabold mt-1">Total out of 120</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
+                    <!-- Trigger Score Report Email -->
+                    <button onclick="submitViaEmail()" 
+                        class="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-violet-600 hover:shadow-lg text-white font-bold text-sm py-4 px-6 rounded-xl flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Email Results to Teacher</span>
+                    </button>
+                    
+                    <button onclick="viewTeacherPanel()" 
+                        class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-4 px-6 rounded-xl flex items-center justify-center space-x-2 transition-all">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>Teacher Dashboard</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subject-wise Performance Analysis Grid -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-100/80">
+                <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie text-indigo-500"></i> Diagnostic Unit breakdown
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="unit-breakdown-container">
+                    <!-- Categorized scores calculated dynamically -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal Dialog: Complete Quiz Confirmation -->
+    <div id="submit-confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-100 transform scale-100 transition-all">
+            <div class="text-center mb-6">
+                <div class="inline-flex p-4 bg-orange-50 text-orange-600 rounded-2xl mb-4">
+                    <i class="fa-solid fa-circle-exclamation text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">Are you ready to submit?</h3>
+                <p class="text-slate-500 text-sm mt-1">Please make sure you have attempted or reviewed as many of the 120 questions as you wish.</p>
+            </div>
+
+            <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100 mb-6 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-slate-500 font-medium">Answered Questions:</span>
+                    <span class="font-extrabold text-slate-800" id="modal-answered">0/120</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500 font-medium">Skipped Questions:</span>
+                    <span class="font-extrabold text-slate-800" id="modal-skipped">0</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeSubmitConfirmModal()" 
+                    class="py-3 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold text-xs uppercase tracking-wider">
+                    Keep Reviewing
+                </button>
+                <button onclick="finalizeQuizSubmission()" 
+                    class="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-indigo-100">
+                    Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dialog: Teacher Administration/Notification Center -->
+    <div id="teacher-dashboard-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-3xl w-full max-h-[85vh] flex flex-col justify-between shadow-2xl border border-slate-100 transform scale-100 transition-all">
+            
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-chalkboard-user text-indigo-600 text-lg"></i>
+                    <h3 class="text-lg font-bold text-slate-900">Quiz Administrator Console</h3>
+                </div>
+                <button onclick="closeTeacherPanel()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="my-6 flex-grow overflow-y-auto pr-1 space-y-6">
+                <!-- Overview Stats Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-indigo-50/50 border border-indigo-100 p-4 rounded-2xl">
+                        <span class="block text-[10px] font-bold text-indigo-600 uppercase tracking-wider">Registered Attempts</span>
+                        <span class="text-2xl font-black text-slate-800" id="admin-total-attempts">0</span>
+                    </div>
+                    <div class="bg-emerald-50/50 border border-emerald-100 p-4 rounded-2xl">
+                        <span class="block text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Average Score</span>
+                        <span class="text-2xl font-black text-slate-800" id="admin-avg-score">0/120</span>
+                    </div>
+                    <div class="bg-violet-50/50 border border-violet-100 p-4 rounded-2xl">
+                        <span class="block text-[10px] font-bold text-violet-600 uppercase tracking-wider">Highest Recorded</span>
+                        <span class="text-2xl font-black text-slate-800" id="admin-high-score">0/120</span>
+                    </div>
+                </div>
+
+                <!-- Attempts table log -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Examinees Scorecard Log</h4>
+                    <div class="border border-slate-150 rounded-2xl overflow-hidden bg-white">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-150 text-slate-500 uppercase tracking-wider font-bold">
+                                    <th class="p-3">Examinee Name</th>
+                                    <th class="p-3">ID / Roll No</th>
+                                    <th class="p-3">Score Achieved</th>
+                                    <th class="p-3 text-right">Completed Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-log-table-body" class="divide-y divide-slate-100 font-medium text-slate-700">
+                                <!-- Dynamic records -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex justify-end">
+                <button onclick="closeTeacherPanel()" class="py-2.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider">
+                    Close Console
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Information -->
+    <footer class="bg-white/60 border-t border-slate-200 py-4 text-center text-xs text-slate-400 font-medium">
+        <p>&copy; Addis Ababa City Government School Administration. General Science Quiz Platform.</p>
+    </footer>
+
+    <!-- The 120 Quiz Question Objects -->
+    <script>
+        const quizData = [
+            // UNIT 1
+            {
+                id: 1,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "A student stretches out their hand and measures the distance from the tip of the thumb to the tip of the little finger. Which indigenous Ethiopian unit of measurement is being used?",
+                options: ["Digit", "Cubit", "Hand-span", "Arm-span"],
+                answer: "C",
+                explanationEn: "Hand-span is a traditional unit of length defined as the distance from the tip of the thumb to the tip of the little finger on an outstretched hand.",
+                explanationAm: "የእጅ ስንዝር (Hand-span) የሚባለው እጅ ሲዘረጋ ከአውራ ጣት ጫፍ እስከ ትንሿ ጣት ጫፍ ያለውን ርቀት የሚለካበት ባህላዊ የርዝመት መለኪያ ነው።"
+            },
+            {
+                id: 2,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "Why are traditional measurements like the cubit or the foot classified as non-standard units of measurement?",
+                options: [
+                    "They have been replaced entirely by international laws.",
+                    "They vary from person to person depending on individual physical dimensions.",
+                    "They cannot be used to measure any physical quantities.",
+                    "They are only accurate during specific times of the day."
+                ],
+                answer: "B",
+                explanationEn: "Non-standard or traditional units like cubits vary because they are based on human body dimensions, which differ from person to person.",
+                explanationAm: "ክንድ (cubit) ወይም እግር (foot) የመሳሰሉ ባህላዊ መለኪያዎች መደበኛ ያልሆኑት ከተባሉት እንደ ሰው የሰውነት አካል መጠን ከሰው ሰው ስለሚለያዩና ወጥ ስላልሆኑ ነው።"
+            },
+            {
+                id: 3,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "Which of the following groups contains only fundamental physical quantities?",
+                options: [
+                    "Length, mass, time, temperature",
+                    "Length, area, volume, density",
+                    "Mass, force, speed, time",
+                    "Temperature, energy, weight, electric current"
+                ],
+                answer: "A",
+                explanationEn: "Fundamental quantities (or base quantities) are quantities that cannot be expressed in terms of other quantities. These include length, mass, time, temperature, electric current, luminous intensity, and amount of substance.",
+                explanationAm: "መሰረታዊ የሚባሉት ፊዚካዊ መጠኖች በሌሎች መጠኖች የማይገለጹ ሲሆኑ፤ እነሱም ርዝመት (Length)፣ ግዝፈት (mass)፣ ጊዜ (time) እና ሙቀት (temperature) ያካትታሉ።"
+            },
+            {
+                id: 4,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "The International System of Units (SI) defines the standard base unit for measuring the amount of matter in a substance (mass) as the:",
+                options: ["Gram (g)", "Kilogram (kg)", "Pound (lb)", "Newton (N)"],
+                answer: "B",
+                explanationEn: "The standard SI base unit for mass is the kilogram (kg).",
+                explanationAm: "በአለም አቀፍ የክብደትና መለኪያ ስርዓት (SI) መሰረት፤ የቁስ ግዝፈት (mass) መደበኛ መለኪያ ኪሎግራም (kg) ነው።"
+            },
+            {
+                id: 5,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "Consider a block with a volume of 2 m³ and a mass of 1600 kg. What is its derived physical quantity for density?",
+                options: ["800 kg. m³", "0.00125 m³/kg", "800 kg/m³", "3200 kg/m³"],
+                answer: "C",
+                explanationEn: "Density = Mass / Volume. For 1600 kg in 2 m³, Density = 1600 / 2 = 800 kg/m³.",
+                explanationAm: "እፍግታ (Density) = ግዝፈት (Mass) ለ ይዘት (Volume) ሲሆን፤ 1600 kg / 2 m³ = 800 kg/m³ ይሆናል።"
+            },
+            {
+                id: 6,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "Convert a measured distance of 4.5 kilometers (km) into the standard SI base unit of length.",
+                options: ["450 m", "4,500 m", "45,000 m", "0.0045 m"],
+                answer: "B",
+                explanationEn: "Since 1 km = 1000 m, 4.5 km is equivalent to 4.5 × 1000 = 4,500 meters.",
+                explanationAm: "1 ኪሎሜትር (km) ከ 1000 ሜትር (m) ጋር እኩል ስለሚሆን፤ 4.5 ኪሎሜትር (km) ከ 4500 ሜትር ጋር እኩል ነው።"
+            },
+            {
+                id: 7,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "An instrument measures a standard 10.00 g calibration weight three times, yielding values of 8.12 g, 8.11 g, and 8.12 g. How would you describe this measurement set?",
+                options: [
+                    "Both accurate and precise",
+                    "Accurate but not precise",
+                    "Precise but not accurate",
+                    "Neither accurate nor precise"
+                ],
+                answer: "C",
+                explanationEn: "The measurements are very close to each other (precise) but far from the actual value of 10.00 g (not accurate).",
+                explanationAm: "የመለኪያ ውጤቶቹ እርስ በርስ በጣም የተቀራረቡ (Precise) ቢሆኑም ከትክክለኛው የ 10.00 g ዋጋ በጣም የራቁ በመሆናቸው ትክክለኛ (Accurate) አይደሉም።"
+            },
+            {
+                id: 8,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "What is the fundamental difference between accuracy and precision in scientific reporting?",
+                options: [
+                    "Accuracy refers to how close measurements are to each other; precision is closeness to the true value.",
+                    "Accuracy refers to closeness to the true standard value; precision is the reproducibility of the measurements.",
+                    "Precision is only used for basic quantities; accuracy is used for derived quantities.",
+                    "There is no difference; they are scientifically interchangeable."
+                ],
+                answer: "B",
+                explanationEn: "Accuracy refers to how close a measurement is to the true or accepted standard value. Precision refers to how close a series of measurements are to each other.",
+                explanationAm: "ትክክለኛነት (Accuracy) የሚለካው ውጤቱ ወደ መደበኛው እውነተኛ ዋጋ ምን ያህል እንደቀረበ ሲሆን፤ ተቀራራቢነት (Precision) መለኪያዎቹ እርስ በርስ ምን ያህል እንደሚመሳሰሉ ይገልጻል።"
+            },
+            {
+                id: 9,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "Which prefix represents a factor of 10⁻³ when evaluating scientific data?",
+                options: ["Kilo-", "Centi-", "Milli-", "Micro-"],
+                answer: "C",
+                explanationEn: "The prefix 'milli-' stands for one thousandth, which is represented mathematically as 10⁻³.",
+                explanationAm: "በሳይንሳዊ መረጃዎች ውስጥ 'Milli-' የሚለው ቅጥያ የአንድ ሺህኛ (1/1000) ወይም 10⁻³ ድርሻን ይወክላል።"
+            },
+            {
+                id: 10,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "A scientific investigation always begins with which of the following actions?",
+                options: [
+                    "Formulating a mathematical thesis",
+                    "Conducting a controlled laboratory trial",
+                    "Making systematic observations that lead to a question",
+                    "Drawing a final graphical conclusion"
+                ],
+                answer: "C",
+                explanationEn: "A scientific investigation typically begins with careful observations, which naturally raise standard questions about how things work.",
+                explanationAm: "ሳይንሳዊ ምርምር ሁልጊዜ የሚጀምረው ስልታዊ በሆነ መልኩ አካባቢን በመመልከት (Observation) እና ለጥያቄዎች መንስኤ በመሆን ነው።"
+            },
+            {
+                id: 11,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "A predictive statement that can be directly tested through a controlled experiment is known as a:",
+                options: ["Scientific law", "Hypothesis", "Theory", "Variable"],
+                answer: "B",
+                explanationEn: "A hypothesis is a tentative and testable explanation for a set of observations.",
+                explanationAm: "በሙከራ ሊረጋገጥ የሚችልና በግምት ላይ የተመሰረተ ሳይንሳዊ ግምታዊ መግለጫ መላምት (Hypothesis) በመባል ይታወቃል።"
+            },
+            {
+                id: 12,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "In a fair test designed to see how the temperature of water affects the rate at which salt dissolves, the temperature of the water serves as the:",
+                options: ["Dependent variable", "Independent variable", "Controlled variable", "Extraneous variable"],
+                answer: "B",
+                explanationEn: "The independent variable is the factor that is intentionally changed by the investigator to observe its effect.",
+                explanationAm: "ይህ ሙከራ የውሃው ሙቀት የጨው መሟሟት ፍጥነት ላይ የሚያመጣውን ለውጥ ስለሚለካ፣ ውሃው ላይ ሆን ተብሎ የሚለወጠው ሙቀት እራሱን የቻለ ተለዋዋጭ (Independent variable) ነው።"
+            },
+            {
+                id: 13,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "Why must a scientist keep all variables controlled except for the independent variable during an experiment?",
+                options: [
+                    "To make the experiment run faster",
+                    "To ensure that any observed changes in the dependent variable are solely caused by the independent variable",
+                    "To reduce the amount of data that needs to be recorded",
+                    "To guarantee that the hypothesis is proven correct"
+                ],
+                answer: "B",
+                explanationEn: "Controlling variables ensures that the experiment is a 'fair test' and that the observed change in the dependent variable is caused only by the independent variable.",
+                explanationAm: "ሳይንቲስቶች ከነጻ ተለዋዋጭ ውጪ ያሉትን ሁሉንም ሁኔታዎች የሚቆጣጠሩት (Controlled variables) ለውጡ በነጻው ተለዋዋጭ ብቻ መምጣቱን ለማረጋገጥ ነው።"
+            },
+            {
+                id: 14,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "If a researcher falsifies experimental data to match a desired hypothesis, which ethical scientific principle is violated?",
+                options: ["Objectivity and integrity", "Peer collaboration", "Public health safety", "Experimental efficiency"],
+                answer: "A",
+                explanationEn: "Scientific integrity and objectivity require honest and unbiased collection, analysis, and reporting of data without falsification.",
+                explanationAm: "አንድ ተחקራኝ ውጤቱ ከራሱ ፍላጎት ጋር እንዲስማማ መረጃዎችን ማጭበርበር የሳይንሳዊ ታማኝነትና ህልውና (Objectivity and integrity) መርህን ይጥሳል።"
+            },
+            {
+                id: 15,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "When recording data from a liquid in a graduated cylinder, a student should read the value from the:",
+                options: [
+                    "Top edge of the meniscus curvature",
+                    "Bottom edge of the meniscus curvature",
+                    "Average line between the top and bottom",
+                    "Side wall marking regardless of the curve"
+                ],
+                answer: "B",
+                explanationEn: "For most liquids (like water), measurements should be read at the lowest point of the curved surface, known as the bottom of the meniscus.",
+                explanationAm: "በተመረቀ ሲሊንደር ውስጥ ፈሳሽን በሚለካበት ጊዜ፣ ተማሪው የመለኪያውን ዋጋ ማንበብ ያለበት ፈሳሹ ከሚሰራው ጠመዝማዛ ዝቅተኛው መስመር (Bottom of meniscus) ላይ ነው።"
+            },
+            {
+                id: 16,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "Which piece of laboratory apparatus is most appropriate for precisely measuring 17.5 mL of a liquid solution?",
+                options: ["A 100 mL glass beaker", "A 50 mL graduated cylinder", "A 250 mL Erlenmeyer flask", "A standard laboratory test tube"],
+                answer: "B",
+                explanationEn: "A graduated cylinder is specifically designed to measure fluid volumes more accurately than a beaker or Erlenmeyer flask.",
+                explanationAm: "17.5 mL ፈሳሽ በትክክል ለመለካት ከቀረቡት ውስጥ የተመረቀ ሲሊንደር (Graduated cylinder) በጣም ተስማሚ የመለኪያ መሳሪያ ነው።"
+            },
+            {
+                id: 17,
+                unit: 1,
+                unitTitle: "UNIT 1",
+                category: "Basics of Scientific Investigation",
+                question: "Why do scientists publish their experimental methodologies in peer-reviewed journals?",
+                options: [
+                    "To keep their discoveries hidden from the general public",
+                    "To allow other independent scientists to replicate and verify the reliability of the findings",
+                    "Because it is a legal requirement before patenting an item",
+                    "To modify the standard Sl prefixes"
+                ],
+                answer: "B",
+                explanationEn: "Publishing detailed methods allows peer review and enables independent replication to verify that the experimental findings are reproducible and reliable.",
+                explanationAm: "ሳይንቲስቶች የሙከራ ሂደቶቻቸውን የሚያሳትሙት ሌሎች ሳይንቲስቶች ሙከራውን ደግመው በመስራት የውጤቱን ትክክለኛነትና አስተማማኝነቱን እንዲያረጋግጡ ነው።"
+            },
+            // UNIT 2
+            {
+                id: 18,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Which ancient Greek philosopher argued against atomism, asserting instead that matter is continuous and composed of four basic elements (earth, air, fire, water)?",
+                options: ["Democritus", "Aristotle", "Dalton", "Plato"],
+                answer: "B",
+                explanationEn: "Aristotle rejected the concept of atoms and argued that matter is continuous and composed of combinations of Earth, Air, Fire, and Water.",
+                explanationAm: "አርስቶትል (Aristotle) ቁስ የማይከፋፈሉ ጥቃቅን አካላት አሉት የሚለውን የአቶም ጽንሰ-ሀሳብ በመቃወም፣ ቁስ ያለገደብ የሚከፋፈል ቀጣይነት ያለው ነገር ነው ብሎ ያምን ነበር።"
+            },
+            {
+                id: 19,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Democritus coined the term 'atomos,' which fundamentally means:",
+                options: ["Hard and heavy", "Small and spherical", "Indivisible or uncuttable", "Highly reactive"],
+                answer: "C",
+                explanationEn: "The word 'atom' comes from the Greek word 'atomos', which literally means uncuttable, indivisible, or indestructible.",
+                explanationAm: "ዴሞክሪተስ 'atomos' የሚለውን ቃል የተጠቀመው 'የማይቆረጥ ወይም የማይከፋፈል' (Indivisible/uncuttable) የሚለውን ትርጉም ለመግለጽ ነው።"
+            },
+            {
+                id: 20,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "John Dalton's atomic theory established that chemical reactions involve:",
+                options: [
+                    "The creation of brand new elements",
+                    "The rearrangement of atoms without destroying or creating them",
+                    "The complete conversion of mass into raw energy",
+                    "The splitting open of atomic nuclei"
+                ],
+                answer: "B",
+                explanationEn: "Dalton's atomic theory stated that chemical reactions involve only the separation, combination, or rearrangement of atoms; atoms are not created or destroyed.",
+                explanationAm: "በጆን ዳልተን የአቶሚክ ቲዎሪ መሰረት፤ ኬሚካላዊ ግብረመልስ ማለት አቶሞች ሳይፈጠሩ ወይም ሳይጠፉ እርስ በርስ የሚደረጉበት እንደገና የመደራጀት ሂደት ነው።"
+            },
+            {
+                id: 21,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Which subatomic particle resides inside the atomic nucleus and carries a net positive charge?",
+                options: ["Electron", "Neutron", "Proton", "Positron"],
+                answer: "C",
+                explanationEn: "Protons are positively charged subatomic particles located within the nucleus of an atom.",
+                explanationAm: "በአቶም ኒውክሊየስ ውስጥ የሚገኘውና አዎንታዊ (+) የኤሌክትሪክ ቻርጅ ያለው ንዑስ አቶማዊ አካል ፕሮቶን (Proton) በመባል ይታወቃል።"
+            },
+            {
+                id: 22,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "The mass number of an isolated neutral atom is determined by calculating the sum of which particles?",
+                options: ["Protons and electrons", "Neutrons and electrons", "Protons and neutrons", "Neutrons, protons, and electrons"],
+                answer: "C",
+                explanationEn: "Mass Number (A) is the total number of protons and neutrons in the nucleus of an atom.",
+                explanationAm: "የአንድ አቶም የክብደት ቁጥር (Mass number) የሚሰላው በኒውክሊየስ ውስጥ የሚገኙትን የፕሮቶኖች እና የኒውትሮኖች ድምር በመደመር ነው።"
+            },
+            {
+                id: 23,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "An atom of Magnesium has an atomic number of 12 and a mass number of 24 (Mg₁₂²⁴). How many neutrons does its nucleus contain?",
+                options: ["12", "24", "6", "36"],
+                answer: "A",
+                explanationEn: "Number of Neutrons = Mass Number (A) - Atomic Number (Z) = 24 - 12 = 12.",
+                explanationAm: "የኒውትሮን ብዛት = የክብደት ቁጥር (24) ሲቀነስ የአቶሚክ ቁጥር (12) = 12 ኒውትሮኖች አሉት።"
+            },
+            {
+                id: 24,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Why does the nucleus of an atom possess an overall positive charge?",
+                options: [
+                    "It contains positive protons and negative electrons.",
+                    "It contains positive protons and uncharged neutrons.",
+                    "Electrons constantly orbit the nucleus at high speeds.",
+                    "Neutrons lose their negative charge when inside the core."
+                ],
+                answer: "B",
+                explanationEn: "The nucleus contains positively charged protons and neutral (uncharged) neutrons, resulting in a net positive charge.",
+                explanationAm: "ኒውክሊየስ አዎንታዊ ቻርጅ ያላቸው ፕሮቶኖችና ምንም ቻርጅ የሌላቸው ኒውትሮኖች ስለሚይዝ ባጠቃላይ አዎንታዊ የቻርጅ ባህሪ አለው።"
+            },
+            {
+                id: 25,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Which statement accurately compares the masses of subatomic particles?",
+                options: [
+                    "Electrons and protons have identical masses.",
+                    "Protons and neutrons have nearly equal masses, while electrons are significantly lighter.",
+                    "Neutrons are thousands of times lighter than electrons.",
+                    "Electrons carry the vast majority of an atom's mass."
+                ],
+                answer: "B",
+                explanationEn: "Protons and neutrons have nearly identical masses, while an electron is about 1/1840th of that mass (negligible).",
+                explanationAm: "ፕሮቶንና ኒውትሮን ተመሳሳይ የሚባል ክብደት ሲኖራቸው፣ ኤሌክትሮን ግን ከሁለቱ ጋር ሲነጻጸር እጅግ በጣም ቀላልና ክብደቱ ግምት ውስጥ የማይገባ ነው።"
+            },
+            {
+                id: 26,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "An element is defined as a pure substance that:",
+                options: [
+                    "Can be easily broken down into simple components by heating",
+                    "Consists entirely of atoms with the same number of protons",
+                    "Is formed by mixing different types of compounds",
+                    "Contains only monoatomic molecules under all conditions"
+                ],
+                answer: "B",
+                explanationEn: "An element is a chemical substance composed of atoms that all have the same atomic number (number of protons).",
+                explanationAm: "ኤለመንት ማለት ተመሳሳይ የፕሮቶን ቁጥር ያላቸው አቶሞችን ብቻ የያዘ ንፁህ ቁስ ነው።"
+            },
+            {
+                id: 27,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "What distinguishes a molecule of an element from a molecule of a compound?",
+                options: [
+                    "Molecules of elements contain two or more types of chemically combined atoms.",
+                    "Molecules of elements consist of only one type of atom, whereas molecules of compounds contain different types of atoms.",
+                    "Molecules of compounds contain only uncharged neutrons.",
+                    "Molecules of elements cannot exist in a gaseous state."
+                ],
+                answer: "B",
+                explanationEn: "Molecules of elements consist of only one type of atom (e.g., O₂), while compounds consist of different types of atoms chemically combined (e.g., H₂O).",
+                explanationAm: "የኤለመንት ሞለኪውል ከአንድ አይነት አቶም ብቻ የሚሰራ ሲሆን፤ የውህድ (Compound) ሞለኪውል ግን የተለያዩ የአቶም አይነቶችን በውስጡ ይይዛል።"
+            },
+            {
+                id: 28,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Which of the following chemical formulas represents a diatomic molecule of an element?",
+                options: ["He", "O₂", "O₃", "H₂O"],
+                answer: "B",
+                explanationEn: "O₂ contains two atoms of the same element, making it a diatomic molecule of an element.",
+                explanationAm: "O₂ ሁለት ተመሳሳይ የኦክስጅን አቶሞችን የያዘ በመሆኑ ባለሁለት አቶም (Diatomic) ሞለኪውል ይባላል።"
+            },
+            {
+                id: 29,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Helium (He) and Neon (Ne) exist as gas molecules that consist of a single individual atom. These are classified as:",
+                options: ["Monoatomic molecules", "Diatomic molecules", "Polyatomic molecules", "Heterogeneous molecules"],
+                answer: "A",
+                explanationEn: "Monoatomic molecules contain only a single atom.",
+                explanationAm: "ሄሊየም (He) እና ኒዮን (Ne) የመሳሰሉ ጋዞች ከአንድ አቶም ብቻ የሚሰሩ በመሆናቸው ነጠላ-አቶም (Monoatomic) ሞለኪውል ይባላሉ።"
+            },
+            {
+                id: 30,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Ozone (O₃) and Phosphorus (P₄) are examples of:",
+                options: ["Diatomic compounds", "Polyatomic elements", "Monoatomic mixtures", "Polyatomic compounds"],
+                answer: "B",
+                explanationEn: "These are molecules containing three or more of the same type of atom, classifying them as polyatomic elements.",
+                explanationAm: "ኦዞን (O₃) እና ፎስፈረስ (P₄) ከአንድ በላይ ተመሳሳይ አቶሞችን የያዙ በመሆናቸው ባለብዙ-አቶም ኤለመንቶች (Polyatomic elements) ይባላሉ።"
+            },
+            {
+                id: 31,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "Which of the following is classified strictly as a molecule of a compound?",
+                options: ["S₈", "Cl₂", "CO₂", "I₂"],
+                answer: "C",
+                explanationEn: "CO₂ contains carbon and oxygen (two different elements chemically bonded), which makes it a molecule of a compound.",
+                explanationAm: "ካርቦን ዳይኦክሳይድ (CO₂) ሁለት የተለያዩ ኤለመንቶችን (ካርቦንና ኦክስጅን) የያዘ በመሆኑ የውህድ (Compound) ሞለኪውል ነው።"
+            },
+            {
+                id: 32,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "When a chemical formula is written as 2H₂O, what does the coefficient '2' indicate?",
+                options: [
+                    "There are two independent molecules of the compound water.",
+                    "There are two total atoms of oxygen present.",
+                    "The water molecule contains two different chemical bonds.",
+                    "The system has two active chemical charges."
+                ],
+                answer: "A",
+                explanationEn: "The coefficient in front of a chemical formula represents the number of separate, independent molecules of that substance.",
+                explanationAm: "በኬሚካላዊ ፎርሙላ ፊት ለፊት የሚቀመጠው ቁጥር '2' የሚያሳየው ሁለት ገለልተኛ የውሃ (H₂O) ሞለኪውሎች መኖራቸውን ነው።"
+            },
+            {
+                id: 33,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "The subatomic particles that directly participate in the chemical bonding between atoms to form molecules are:",
+                options: ["Protons in the inner core", "Neutrons within the nucleus", "Valence electrons in the outermost shells", "Core electrons near the nucleus"],
+                answer: "C",
+                explanationEn: "Valence electrons, which reside in the outermost electron shell of an atom, are responsible for chemical bonding.",
+                explanationAm: "ሞለኪውሎችን ለመስራት በአቶሞች መካከል በሚደረግ ኬሚካላዊ ትስስር (bonding) ላይ በቀጥታ የሚሳተፉት በውጨኛው ሼል ውስጥ የሚገኙት ቫለንስ ኤሌክትሮኖች (Valence electrons) ናቸው።"
+            },
+            {
+                id: 34,
+                unit: 2,
+                unitTitle: "UNIT 2",
+                category: "Composition of Matter",
+                question: "What happens to the identities of individual constituent elements when they chemically react to form a new compound?",
+                options: [
+                    "They retain all of their original separate physical and chemical properties.",
+                    "They lose their original properties as a new chemical substance with distinct properties is created.",
+                    "They turn into completely different elements on the periodic table.",
+                    "Their total number of protons decreases by half."
+                ],
+                answer: "B",
+                explanationEn: "During compound formation, the original physical and chemical properties of the reacting elements are lost, and a completely new substance with its own properties is formed.",
+                explanationAm: "ኤለመንቶች እርስ በርስ ምላሽ ሰጥተው አዲስ ውህድ (compound) ሲፈጥሩ፣ የቀድሞ ባህሪያቸውን በማጣት ሙሉ በሙሉ አዲስና የተለየ ባህሪ ያለው ቁስ ይፈጥራሉ።"
+            },
+            // UNIT 3
+            {
+                id: 35,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Broadly speaking, chemical compounds are systematically categorized into which two primary groups?",
+                options: ["Metallic and non-metallic compounds", "Organic and inorganic compounds", "Acidic and basic solutions", "Monoatomic and polyatomic elements"],
+                answer: "B",
+                explanationEn: "Chemical compounds are broadly classified into organic compounds (carbon-based) and inorganic compounds.",
+                explanationAm: "ኬሚካላዊ ውህዶች በሰፊው በሁለት ዋና ዋና ክፍሎች ይመደባሉ፤ እነሱም ኦርጋኒክ (Organic) እና ኢንኦርጋኒክ (Inorganic) ውህዶች ናቸው።"
+            },
+            {
+                id: 36,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "What defining structural characteristic is shared by almost all organic compounds?",
+                options: [
+                    "The presence of metallic iron bonds",
+                    "Carbon atoms covalently bound to hydrogen and other non-metals",
+                    "The complete absence of chemical electrons",
+                    "High solubility in pure mineral acids"
+                ],
+                answer: "B",
+                explanationEn: "All organic compounds must contain carbon, usually bonded to hydrogen and other non-metals like oxygen, nitrogen, and phosphorus.",
+                explanationAm: "ሁሉም የኦርጋኒክ ውህዶች ዋና መለያ ባህሪ በውስጣቸው ካርቦን ከሃይድሮጅንና ከሌሎች አโลሃዎች (Non-metals) ጋር ተሳስሮ መያዙ ነው።"
+            },
+            {
+                id: 37,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Hydrocarbons are organic compounds composed exclusively of which two elements?",
+                options: ["Carbon and Oxygen", "Carbon and Hydrogen", "Hydrogen and Nitrogen", "Oxygen and Hydrogen"],
+                answer: "B",
+                explanationEn: "As the name implies, hydrocarbons are compounds composed solely of hydrogen and carbon atoms.",
+                explanationAm: "ሃይድሮካርቦኖች ስማቸው እንደሚያመለክተው ከካርቦን (Carbon) እና ከሃይድሮጅን (Hydrogen) ኤለመንቶች ብቻ የተሰሩ ውህዶች ናቸው።"
+            },
+            {
+                id: 38,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "An organic molecule has the chemical formula C₅H₁₂. Based on the general formula for alkanes (C_nH_{2n+2}), this compound is classified as an:",
+                options: ["Alkane", "Alkene", "Alkyne", "Alcohol"],
+                answer: "A",
+                explanationEn: "If n = 5, then 2n + 2 = 12. Since it follows the formula C_nH_{2n+2}, it is an alkane (specifically, pentane).",
+                explanationAm: "የካርቦን ቁጥር 5 ሲሆን፣ የሃይድሮጅን ቁጥር (2n+2) 12 ስለሚሆን ይህ ውህድ በአልኬን (Alkane) ይመደባል።"
+            },
+            {
+                id: 39,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Which hydrocarbon is the primary component of natural gas and is widely used as a clean-burning fuel source?",
+                options: ["Methane (CH₄)", "Ethene (C₂H₄)", "Ethyne (C₂H₂)", "Ethanol (C₂H_5OH)"],
+                answer: "A",
+                explanationEn: "Methane (CH₄) is the simplest alkane and the primary constituent of natural gas and biogas, commonly used as fuel.",
+                explanationAm: "ሜቴን (CH₄) የተፈጥሮ ጋዝና የባዮጋዝ ዋነኛ አካል ሲሆን በቤታችን ውስጥ ለምግብ ማብሰያና ለሃይል ማመንጫነት የሚያገለግል ሃይድሮካርቦን ነው።"
+            },
+            {
+                id: 40,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Inorganic compounds are systematically classified into which of the following groups?",
+                options: [
+                    "Alkanes, alkenes, alkynes, and polymers",
+                    "Oxides, acids, bases, and salts",
+                    "Elements, mixtures, solutions, and suspensions",
+                    "Metals, non-metals, metalloids, and gases"
+                ],
+                answer: "B",
+                explanationEn: "Inorganic compounds are categorized based on composition and chemical behavior into oxides, acids, bases, and salts.",
+                explanationAm: "ኢንኦርጋኒክ ውህዶች በባህሪያቸውና በውስጣቸው ባለው ይዘት ላይ በመመስረት በኦክሳይዶች፣ አሲዶች፣ ቤዞችና ጨውዎች ተብለው ይመደባሉ።"
+            },
+            {
+                id: 41,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "When a metallic element reacts directly with pure oxygen gas, what type of compound is generated?",
+                options: ["Acidic oxide", "Basic (metallic) oxide", "Hydrocarbon", "Neutral salt"],
+                answer: "B",
+                explanationEn: "Metals react with oxygen to form metallic oxides, which are basic oxides because they react with water to form basic solutions.",
+                explanationAm: "ብረታብረት ከኦክስጅን ጋር በቀጥታ ሲዋሃድ የሚፈጥረው ውህድ ሜታሊክ ኦክሳይድ ሲሆን፤ ይህ ደግሞ ቤዚክ ኦክሳይድ (Basic oxide) በመባል ይታወቃል።"
+            },
+            {
+                id: 42,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Sulfur dioxide (SO₂) gas is produced by burning sulfur in air. When tested with moist blue litmus paper, the paper turns red. This proves that sulfur dioxide is an:",
+                options: ["Basic oxide", "Acidic oxide", "Amphoteric base", "Organic salt"],
+                answer: "B",
+                explanationEn: "Non-metal oxides like SO₂ react with moisture to form acids, turning blue litmus paper red, identifying them as acidic oxides.",
+                explanationAm: "ሰልፈር ዳይኦክሳይድ (SO₂) እርጥብ ሰማያዊ ሊትመስ ወረቀትን ወደ ቀይ ስለቀየረው አሲዳማ ኦክሳይድ (Acidic oxide) መሆኑ ይረጋገጣል።"
+            },
+            {
+                id: 43,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Which of the following properties is characteristic of typical acidic solutions?",
+                options: [
+                    "They feel slippery or soapy to the touch.",
+                    "They turn red litmus paper blue.",
+                    "They have a distinct sour taste and react with active metals to liberate hydrogen gas.",
+                    "Their pH value is significantly greater than 7."
+                ],
+                answer: "C",
+                explanationEn: "Acids have a sour taste, turn blue litmus red, have a pH less than 7, and react with active metals to produce hydrogen gas.",
+                explanationAm: "የአሲድ መለያ ባህሪያት ኮምጣጣ ጣዕም አላቸው፣ ከንቁ ብረቶች ጋር ሲገናኙ ሃይድሮጅን ጋዝ ይለቃሉ፣ እንዲሁም የፒኤች (pH) ዋጋቸው ከ 7 በታች ነው።"
+            },
+            {
+                id: 44,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "What gas is released when a dilute mineral acid like hydrochloric acid (HCl) reacts with an active metal like zinc (Zn)?",
+                options: ["Oxygen gas (O₂)", "Carbon dioxide (CO₂)", "Hydrogen gas (H₂)", "Chlorine gas (Cl₂)"],
+                answer: "C",
+                explanationEn: "Active metals react with dilute acids to displace hydrogen, producing hydrogen gas (H₂).",
+                explanationAm: "አሲድ ከንቁ ብረታብረቶች (እንደ ዚንክ) ጋር በሚያደርገው ኬሚካላዊ ግብረመልስ የሃይድሮጅን ጋዝ (H₂) ይለቀቃል።"
+            },
+            {
+                id: 45,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Which compound dissociates in water to produce hydroxyl ions (OH⁻) as the only negative ions?",
+                options: ["An acid", "A base", "An oxide", "A hydrocarbon"],
+                answer: "B",
+                explanationEn: "A base (specifically an alkali) is defined as a substance that releases hydroxide ions (OH⁻) when dissolved in water.",
+                explanationAm: "በውሃ ውስጥ በሚሟሟበት ጊዜ ሃይድሮክሳይል አየን (OH⁻) ብቻ የሚለቅ ውህድ ቤዝ (Base) ወይም አልካሊ ይባላል።"
+            },
+            {
+                id: 46,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Sodium hydroxide (NaOH) is an inorganic compound commonly known as:",
+                options: ["Baking soda", "Caustic soda", "Vinegar", "Limestone"],
+                answer: "B",
+                explanationEn: "Sodium hydroxide (NaOH) is commonly referred to as caustic soda due to its highly corrosive nature.",
+                explanationAm: "ሶዲየም ሃይድሮክሳይድ (NaOH) በኢንዱስትሪና በዕለት ተዕለት ኑሮ ውስጥ 'ኮስቲክ ሶዳ' (Caustic soda) በመባል በሰፊው ይታወቃል።"
+            },
+            {
+                id: 47,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "An unknown solution is tested with an electronic pH meter and shows a value of 2.0. This solution is:",
+                options: ["Strongly basic", "Weakly basic", "Neutral", "Strongly acidic"],
+                answer: "D",
+                explanationEn: "The pH scale ranges from 0 to 14. A pH of 7 is neutral, above 7 is basic, and below 7 is acidic. A pH as low as 2.0 indicates a strong acid.",
+                explanationAm: "የፒኤች (pH) መለኪያ ከ 7 በታች አሲድ መሆኑን የሚያሳይ ሲሆን፤ እስከ 2.0 ድረስ ዝቅ ማለቱ መፍትሄው በጣም ጠንካራ አሲድ (Strongly acidic) መሆኑን ያሳያል።"
+            },
+            {
+                id: 48,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "What type of reaction takes place when an acid is mixed with a base to form a salt and water?",
+                options: ["Combustion reaction", "Decomposition reaction", "Neutralization reaction", "Synthesis reaction"],
+                answer: "C",
+                explanationEn: "A neutralization reaction occurs when an acid reacts with a base to form a salt and water.",
+                explanationAm: "አሲድና ቤዝ እርስ በርስ ምላሽ ሰጥተው ጨውና ውሃ የሚፈጥሩበት ኬሚካላዊ ሂደት እርስ በርስ መተናኮል ወይም ማክሸፍ (Neutralization) ይባላል።"
+            },
+            {
+                id: 49,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Complete the missing product of this chemical reaction: HCl + NaOH → _______ + H₂O",
+                options: ["NaH", "NaCl", "Cl₂", "Na₂O"],
+                answer: "B",
+                explanationEn: "Hydrochloric acid reacts with sodium hydroxide in a double displacement (neutralization) to yield sodium chloride (NaCl) and water.",
+                explanationAm: "በሃይድሮክሎሪክ አሲድ (HCl) እና ሶዲየም ሃይድሮክሳይድ (NaOH) መካከል በሚደረገው ግብረመልስ የሚፈጠረው ጨው ሶዲየም ክሎራይድ (NaCl) ነው።"
+            },
+            {
+                id: 50,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Which salt is primarily extracted from seawater or mining deposits and used globally as standard table salt?",
+                options: ["Calcium carbonate (CaCO₃)", "Copper sulfate (CuSO₄)", "Sodium chloride (NaCl)", "Ammonium nitrate (NH₄NO₃)"],
+                answer: "C",
+                explanationEn: "Sodium chloride (NaCl) is the chemical name for common table salt, widely obtained from oceans or salt mines.",
+                explanationAm: "የገበታ ጨው በመባል የሚታወቀውና ከባህር ውሃ ወይም ከጨው ማዕድን የሚወጣው ኬሚካላዊ ውህድ ሶዲየም ክሎራይድ (NaCl) ነው።"
+            },
+            {
+                id: 51,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "When carbon dioxide gas (CO₂) is bubbled through clear limewater (Ca(OH)₂), the solution turns milky due to the formation of an insoluble precipitate called:",
+                options: ["Calcium chloride", "Calcium carbonate", "Sodium carbonate", "Calcium acetate"],
+                answer: "B",
+                explanationEn: "CO₂ reacts with calcium hydroxide to form calcium carbonate (CaCO₃), which is an insoluble white solid that causes the milky appearance.",
+                explanationAm: "ካርቦን ዳይኦክሳይድ ከኖራ ውሃ ጋር ሲዋሃድ የማይሟሟ ነጭ ደለል የካልሲየም ካርቦኔት (CaCO₃) ስለሚፈጥር ውሃው እንዲደፈርስ ያደርጋል።"
+            },
+            {
+                id: 52,
+                unit: 3,
+                unitTitle: "UNIT 3",
+                category: "Classification of Compounds",
+                question: "Which statement regarding inorganic salts is accurate?",
+                options: [
+                    "They are always highly flammable organic compounds.",
+                    "They are ionic compounds formed from the positive ion of a base and the negative ion of an acid.",
+                    "They turn blue litmus paper red without exceptional conditions.",
+                    "They contain carbon-carbon double bonds."
+                ],
+                answer: "B",
+                explanationEn: "Salts are ionic compounds composed of a cation (positive ion) from a base and an anion (negative ion) from an acid.",
+                explanationAm: "ጨውዎች ከአሲድ የመጣን አሉታዊ አየን (Anion) እና ከቤዝ የመጣን አዎንታዊ አየን (Cation) በመያዝ የሚፈጠሩ አዮኒክ ውህዶች ናቸው።"
+            },
+            // UNIT 4
+            {
+                id: 53,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "The human skin, along with its associated hair, nails, and specialized glands, makes up which body system?",
+                options: ["Muscular system", "Skeletal system", "Integumentary system", "Circulatory system"],
+                answer: "C",
+                explanationEn: "The integumentary system consists of the skin, hair, nails, and exocrine glands, acting as a physical barrier to protect the body.",
+                explanationAm: "የሰው ልጅ ቆዳ፣ ፀጉር፣ ጥፍርና እጢዎችን በአንድ ላይ አቅፎ የያዘው የሰውነት ክፍል የሽፋን ስርዓት (Integumentary system) በመባል ይታወቃል።"
+            },
+            {
+                id: 54,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "What are the three primary layers of human skin, starting from the outermost layer to the deepest?",
+                options: ["Dermis, Epidermis, Hypodermis", "Epidermis, Dermis, Hypodermis", "Hypodermis, Cortex, Epidermis", "Epidermis, Keratin, Sebaceous"],
+                answer: "B",
+                explanationEn: "The skin has three major layers: the outer epidermis, the middle dermis, and the deepest hypodermis (subcutaneous layer).",
+                explanationAm: "የሰው ቆዳ በቅደም ተከተል ሶስት ዋና ዋና ንብርብሮች አሉት፤ እነሱም ኤፒደርሚስ (ውጫዊ)፣ ደርሚስ (መካከለኛ) እና ሃይፖደርሚስ (ውስጣዊ) ንብርብሮች ናቸው።"
+            },
+            {
+                id: 55,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "Which exocrine glands in the skin secrete an oily substance called sebum to lubricate and waterproof the hair and skin?",
+                options: ["Sudoriferous (sweat) glands", "Sebaceous glands", "Ceruminous glands", "Mammary glands"],
+                answer: "B",
+                explanationEn: "Sebaceous glands secrete sebum, an oily substance that lubricates the skin and hair, keeping them from drying out.",
+                explanationAm: "ቆዳችንና ፀጉራችን እንዳይደርቁ ቅባትነት ያለው ንጥረ ነገር (Sebum) የሚያመነጩት በደርሚስ ክፍል የሚገኙት ቅባት አመንጪ እጢዎች (Sebaceous glands) ናቸው።"
+            },
+            {
+                id: 56,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "Acne vulgaris is a common skin disorder that primarily stems from:",
+                options: [
+                    "Chronic lack of physical exercise",
+                    "Inflammation and blockage of sebaceous glands by oil and dead cells",
+                    "Exposure to cold atmospheric weather",
+                    "Microscopic fractures in the skeletal bones"
+                ],
+                answer: "B",
+                explanationEn: "Acne occurs when the hair follicles (pores) become clogged with sebum (oil) and dead skin cells, leading to inflammation.",
+                explanationAm: "ብጉር (Acne) የሚፈጠረው የቆዳችን ቀዳዳዎች በሞቱ የቆዳ ህዋሳትና ቅባት አመንጪ እጢዎች በሚያወጡት ዘይት ሲደፈኑና ባክቴሪያ ሲራባባቸው ነው።"
+            },
+            {
+                id: 57,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "Which type of muscle tissue is under conscious (voluntary) control and is responsible for skeletal movement?",
+                options: ["Smooth muscle", "Cardiac muscle", "Skeletal muscle", "Visceral muscle"],
+                answer: "C",
+                explanationEn: "Skeletal muscles are voluntary muscles attached to bones that facilitate movement under conscious brain control.",
+                explanationAm: "በእኛ ፍላጎትና ቁጥጥር ስር በመሆን ከእጥንቶቻችን ጋር ተያይዘው እንቅስቃሴን የሚፈጥሩት የአፅም ጡንቻዎች (Skeletal muscles) ናቸው።"
+            },
+            {
+                id: 58,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "The specialized muscle tissue that makes up the walls of the heart and pumps blood involuntarily is:",
+                options: ["Smooth muscle", "Cardiac muscle", "Striated voluntary muscle", "Rough muscle"],
+                answer: "B",
+                explanationEn: "Cardiac muscle is found only in the heart, functioning automatically (involuntarily) to pump blood through the circulatory system.",
+                explanationAm: "በልባችን ግድግዳ ላይ ብቻ የሚገኘውና ያለ እኛ ፈቃድ በራሱ ጊዜ የሚኮማተረው ጡንቻ የልብ ጡንቻ (Cardiac muscle) ይባላል።"
+            },
+            {
+                id: 59,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "The structural framework of the human body is divided into two main skeletal divisions. These are the:",
+                options: ["Upper and lower limbs", "Internal and external skeletons", "Axial and appendicular skeletons", "Hard and soft bones"],
+                answer: "C",
+                explanationEn: "The human skeletal system is split into the axial skeleton (skull, vertebral column, rib cage) and the appendicular skeleton (limbs and girdles).",
+                explanationAm: "የሰው ልጅ የአፅም ስርዓት በሁለት ይከፈላል፤ እነሱም ማዕከላዊ አፅም (Axial) እና ተቀፅላ አፅም (Appendicular) በመባል ይታወቃሉ።"
+            },
+            {
+                id: 60,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "Which of the following bones belongs exclusively to the axial skeleton?",
+                options: ["Scapula (shoulder blade)", "Femur (thigh bone)", "Skull", "Radius (forearm bone)"],
+                answer: "C",
+                explanationEn: "The skull is part of the axial skeleton, which forms the central axis of the human body.",
+                explanationAm: "ራስ ቅል (Skull) የማዕከላዊ አፅም (Axial skeleton) አካል ሲሆን በሰውነታችን መካከለኛ መስመር ላይ ይገኛል።"
+            },
+            {
+                id: 61,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "The standard human shoulder girdle is composed of which two specific bones?",
+                options: ["Scapula and Clavicle", "Sternum and Humerus", "Ilium and Ischium", "Femur and Patella"],
+                answer: "A",
+                explanationEn: "The pectoral (shoulder) girdle is formed by the clavicle (collarbone) and the scapula (shoulder blade).",
+                explanationAm: "የትከሻ አጥንት ስብስብ (Pectoral girdle) የሚሰራው ከ clavicle (የአንገት አጥንት) እና scapula (የትከሻ ሰሌዳ አጥንት) ነው።"
+            },
+            {
+                id: 62,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "What type of strong, fibrous connective tissue connects two bones together at a movable joint?",
+                options: ["Tendon", "Ligament", "Cartilage", "Epithelium"],
+                answer: "B",
+                explanationEn: "Ligaments are tough bands of fibrous connective tissue that connect bones to other bones at joints.",
+                explanationAm: "በሚያንቀሳቅሱ መገጣጠሚያዎች ላይ አጥንትን ከአጥንት ጋር የሚያገናኘው ጠንካራና ተለጣጭ የቲሹ ዘርፍ ጅማት (Ligament) ይባላል።"
+            },
+            {
+                id: 63,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "A medical condition characterized by a progressive decrease in bone density, making bones fragile and highly susceptible to fractures, is known as:",
+                options: ["Leukemia", "Osteoporosis", "Asthma", "Sinusitis"],
+                answer: "B",
+                explanationEn: "Osteoporosis causes bones to lose density and structural strength, making them porous and prone to breaking.",
+                explanationAm: "አጥንቶቻችን ጥንካሬያቸውን አጥተው እንዲሰባበሩና በቀላሉ እንዲቦረቡሩ የሚያደርገው በሽታ ኦስቲዮፖሮሲስ (Osteoporosis) ይባላል።"
+            },
+            {
+                id: 64,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "What is the correct chronological pathway that food follows through the human alimentary canal?",
+                options: [
+                    "Mouth → Esophagus → Stomach → Large Intestine → Small Intestine",
+                    "Mouth → Stomach → Esophagus → Small Intestine → Anus",
+                    "Mouth → Esophagus → Stomach → Small Intestine → Large Intestine → Anus",
+                    "Esophagus → Mouth → Stomach → Small Intestine → Anus"
+                ],
+                answer: "C",
+                explanationEn: "Food enters the mouth, travels down the esophagus into the stomach, proceeds to the small intestine for digestion/absorption, enters the large intestine, and exits via the anus.",
+                explanationAm: "የምግብ መፈጨት ትቦ ትክክለኛ ቅደም ተከተል፡ አፍ $\rightarrow$ ጉሮሮ (Esophagus) $\rightarrow$ ጨጓራ $\rightarrow$ ሲኒየር አንጀት $\rightarrow$ ትልቅ አንጀት $\rightarrow$ ፊንጢጣ (Anus) ነው።"
+            },
+            {
+                id: 65,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "Human adults have four structural types of teeth. What is the correct naming for these teeth?",
+                options: [
+                    "Incisors, Canines, Premolars, Molars",
+                    "Sharp, Flat, Chewing, Grinding teeth",
+                    "Deciduous, Permanent, Wisdom, Core teeth",
+                    "Enamel, Dentin, Pulp, Cementum"
+                ],
+                answer: "A",
+                explanationEn: "The four types of teeth are incisors (for cutting), canines (tearing), premolars, and molars (crushing/grinding).",
+                explanationAm: "አዋቂ የሰው ልጅ አራት የጥርስ አይነቶች አሉት፤ እነሱም መቁረጫ (Incisors)፣ መቅደጃ (Canines)፣ ፈጭ አነስተኛ (Premolars) እና ፈጭ ትላልቅ (Molars) ጥርሶች ናቸው።"
+            },
+            {
+                id: 66,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "The process of mechanical and chemical digestion breaks large, insoluble food molecules down into small, soluble ones so they can be:",
+                options: [
+                    "Excreted immediately as structural waste",
+                    "Absorbed into the bloodstream to be used by body cells",
+                    "Converted directly into carbon dioxide gas",
+                    "Stored permanently in the appendicular skeleton"
+                ],
+                answer: "B",
+                explanationEn: "Digestion breaks down food particles into simple nutrients that can pass through the intestinal walls into the blood for cell use.",
+                explanationAm: "የምግብ መፈጨት ዋና ዓላማ ውስብስብና የማይሟሙ ምግቦችን በቀላሉ ወደ ሰውነታችን ደም ውስጥ እንዲገቡና ለሴሎች አገልግሎት እንዲውሉ ማድረግ ነው።"
+            },
+            {
+                id: 67,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "Inside the human lungs, gas exchange takes place across millions of microscopic, thin-walled air sacs called:",
+                options: ["Bronchioles", "Tracheal rings", "Alveoli", "Sinuses"],
+                answer: "C",
+                explanationEn: "Alveoli are microscopic, highly vascularized air sacs in the lungs where oxygen is absorbed and carbon dioxide is released.",
+                explanationAm: "በሳንባችን ውስጥ ጋዞች (ኦክስጅንና ካርቦን ዳይኦክሳይድ) የሚለዋወጡባቸው ጥቃቅን የሳንባ ከረጢቶች አልቪዮሊ (Alveoli) ይባላሉ።"
+            },
+            {
+                id: 68,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "Blood vessels that carry oxygenated blood away from the heart to the rest of the body tissues are called:",
+                options: ["Veins", "Capillaries", "Venules", "Arteries"],
+                answer: "D",
+                explanationEn: "Arteries are thick-walled, elastic vessels that transport oxygenated blood away from the heart to body cells (except the pulmonary artery).",
+                explanationAm: "የበለፀገውን (ኦክስጅን ያለውን) ደም ከልብ ወደተለያዩ የሰውነታችን ክፍሎች የሚወስዱት የደም ትቦዎች አርተሪዎች (Arteries) ይባላሉ።"
+            },
+            {
+                id: 69,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "What are the two primary distinct circuits of the human circulatory system?",
+                options: [
+                    "Active and Passive circuits",
+                    "Pulmonary and Systemic circuits",
+                    "Arterial and Venous circuits",
+                    "Internal and External loops"
+                ],
+                answer: "B",
+                explanationEn: "The double circulatory system consists of pulmonary circulation (between heart and lungs) and systemic circulation (between heart and the rest of the body).",
+                explanationAm: "የሰው ልጅ የደም ዝውውር ሁለት ዋና መንገዶች አሉት፤ እነሱም የሳንባ ዝውውር (Pulmonary) እና አጠቃላይ የሰውነት አካላት ዝውውር (Systemic) ናቸው።"
+            },
+            {
+                id: 70,
+                unit: 4,
+                unitTitle: "UNIT 4",
+                category: "Human Body Systems and Health",
+                question: "Which male reproductive organ is responsible for producing sperm cells and testosterone?",
+                options: ["Urethra", "Prostate gland", "Testis", "Vas deferens"],
+                answer: "C",
+                explanationEn: "The testes produce sperm cells (male gametes) and secrete the male sex hormone, testosterone.",
+                explanationAm: "የወንድ ዘር ፍሬና ቴስቶስትሮን የተባለውን ሆርሞን የማምረት ኃላፊነት ያለበት የወንድ ሆርሞን አካል ቴስቲስ (Testis) ነው።"
+            },
+            // UNIT 5
+            {
+                id: 71,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "An structural ecosystem is scientifically defined as the complex interaction between:",
+                options: [
+                    "Plants and animals only",
+                    "Biotic (living) communities and abiotic (non-living) environmental components",
+                    "Soil types and water bodies in a microclimate",
+                    "Different species of predatory animals"
+                ],
+                answer: "B",
+                explanationEn: "An ecosystem comprises all living organisms (biotic factors) interacting with their physical, non-living environment (abiotic factors).",
+                explanationAm: "ስነ-ምህዳር (Ecosystem) ማለት በአንድ አካባቢ በሚገኙ ህይወት ባላቸው (Biotic) እና ህይወት በሌላቸው (Abiotic) ነገሮች መካከል የሚደረግ መስተጋብር ነው።"
+            },
+            {
+                id: 72,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "Which of the following components of an ecosystem is classified as an abiotic factor?",
+                options: ["Pathogenic diseases", "Decomposing fungi", "Water availability", "Primary producers"],
+                answer: "C",
+                explanationEn: "Abiotic components are the non-living chemical and physical parts of the environment, such as water, light, temperature, and soil.",
+                explanationAm: "ከቀረቡት አማራጮች ውስጥ ህይወት የሌለውና የስነ-ምህዳሩ አካላዊ ሁኔታ የሚወክለው የውሃ መገኘት (Water availability) አቢዮቲክ አካል ነው።"
+            },
+            {
+                id: 73,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "Organisms that utilize solar energy to synthesize organic food compounds from carbon dioxide and water are called:",
+                options: ["Chemoautotrophs", "Photoautotrophs (producers)", "Heterotrophs", "Primary consumers"],
+                answer: "B",
+                explanationEn: "Photoautotrophs, such as green plants and algae, perform photosynthesis to convert sunlight, water, and CO₂ into chemical energy (food).",
+                explanationAm: "የፀሐይ ብርሃንን በመጠቀም የራሳቸውን ምግብ በፎቶሲንተሲስ ሂደት የሚያዘጋጁ አካላት ፎቶአውቶትሮፍስ ወይም አምራቾች (Producers) ይባላሉ።"
+            },
+            {
+                id: 74,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "In a standard ecosystem, what role do saprophytic bacteria and fungi play in nutrient cycles?",
+                options: [
+                    "They capture raw sunlight energy for the community.",
+                    "They serve as secondary consumers.",
+                    "They act as decomposers, breaking down dead organic matter and recycling nutrients.",
+                    "They reduce the total amount of available oxygen."
+                ],
+                answer: "C",
+                explanationEn: "Saprophytic bacteria and fungi act as decomposers, breaking down dead plants and animals and returning vital nutrients to the soil.",
+                explanationAm: "በስነ-ምህዳር ውስጥ የሚገኙ ፈንገሶችና ባክቴሪያዎች የሞቱ እፅዋትንና እንስሳትን በመበስበስ ማዕድናትን ወደ አፈር የሚመልሱ በስባሾች (Decomposers) ናቸው።"
+            },
+            {
+                id: 75,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "What is the primary source of energy that drives almost all terrestrial food chains and webs?",
+                options: ["Geothermal heat vents", "Chemical organic salts", "The Sun", "Atmospheric nitrogen gas"],
+                answer: "C",
+                explanationEn: "The Sun is the ultimate source of energy for nearly all ecosystems on Earth, powering primary production.",
+                explanationAm: "ለማንኛውም የምግብ ሰንሰለትና የምግብ ድር መነሻ የሚሆንና ዋነኛው የሃይል ምንጭ የፀሐይ ብርሃን (The Sun) ነው።"
+            },
+            {
+                id: 76,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "A network of interconnected food chains that reflects the complex feeding relationships in an ecosystem is a:",
+                options: ["Trophic pyramid", "Food web", "Biomass curve", "Symbiotic chain"],
+                answer: "B",
+                explanationEn: "A food web is a network of interlocking and interdependent food chains showing the feeding paths in an ecological community.",
+                explanationAm: "በአንድ ስነ-ምህዳር ውስጥ የሚገኙ በርካታ የተሳሰሩ የምግብ ሰንሰለቶች ስብስብ የምግብ ድር (Food web) በመባል ይታወቃል።"
+            },
+            {
+                id: 77,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "The close, long-term biological interaction between two different species, which may benefit one or both organisms, is termed:",
+                options: ["Competition", "Predation", "Symbiosis", "Deforestation"],
+                answer: "C",
+                explanationEn: "Symbiosis describes close, long-term relationships between different biological species, including mutualism, commensalism, and parasitism.",
+                explanationAm: "በሁለት የተለያዩ ዝርያዎች መካከል የሚደረግ የቅርብና የረጅም ጊዜ አብሮ የመኖር መስተጋብር ሲምባዮሲስ (Symbiosis) ይባላል።"
+            },
+            {
+                id: 78,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "During which process of the nitrogen cycle do specialized soil bacteria reduce nitrates back into inert nitrogen gas (N₂)?",
+                options: ["Nitrogen fixation", "Nitrification", "Ammonification", "Denitrification"],
+                answer: "D",
+                explanationEn: "Denitrification is the biological conversion of nitrate in soil back into gaseous nitrogen (N₂), completing the cycle.",
+                explanationAm: "በናይትሮጅን ኡደት ወቅት በአፈር ውስጥ ያለውን ናይትሬት ወደ ናይትሮጅን ጋዝ (N₂) የሚመልሰው ሂደት ዲናይትሪፊኬሽን (Denitrification) ይባላል።"
+            },
+            {
+                id: 79,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "Natural resources that can be replenished naturally over time through ecological reproduction or recycling are called:",
+                options: ["Non-renewable resources", "Fossil resources", "Renewable resources", "Exhaustible fuels"],
+                answer: "C",
+                explanationEn: "Renewable resources are those that can be replenished naturally over time, such as sunlight, water, wind, and forests.",
+                explanationAm: "ከተፈጥሮ ጥቅም ላይ ከዋሉ በኋላ እራሳቸውን እንደገና መተካት የሚችሉ የተፈጥሮ ሀብቶች ታዳሽ ሀብቶች (Renewable resources) ይባላሉ።"
+            },
+            {
+                id: 80,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "Which of the following is considered a non-renewable natural resource?",
+                options: ["Forest wood", "Agricultural food crops", "Petroleum oil", "Solar radiation"],
+                answer: "C",
+                explanationEn: "Petroleum is a fossil fuel formed over millions of years and cannot be replaced once depleted, making it non-renewable.",
+                explanationAm: "ፔትሮሊየም ወይም ነዳጅ ዘይት አንዴ ጥቅም ላይ ከዋለ በኋላ በቀላሉ የማይተካ በመሆኑ የማይታደስ (Non-renewable) ሀብት ነው።"
+            },
+            {
+                id: 81,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "The systematic process of planting new trees in an area where forests have been cut down or destroyed is called:",
+                options: ["Deforestation", "Afforestation / Reforestation", "Urbanization", "Desertification"],
+                answer: "B",
+                explanationEn: "Reforestation is replanting trees on land where forests have been cleared, helping to rebuild the forest canopy.",
+                explanationAm: "በተጨፈጨፉ ወይም በጠፉ ደኖች ቦታ ላይ እንደገና አዳዲስ ዛፎችን የመትከል ተግባር ደን መልሶ ማልማት (Reforestation) ይባላል።"
+            },
+            {
+                id: 82,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "Which type of soil has the largest mineral particle size distribution and a very poor ability to retain water?",
+                options: ["Clay soil", "Silt soil", "Sandy soil", "Loam soil"],
+                answer: "C",
+                explanationEn: "Sandy soil consists of large particles with large spaces between them, causing water to drain away quickly.",
+                explanationAm: "የአሸዋማ አፈር (Sandy soil) ቅንጣቶች ትላልቅ በመሆናቸው በውስጣቸው ውሃ የመያዝ አቅማቸው እጅግ ዝቅተኛ ነው።"
+            },
+            {
+                id: 83,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "The contamination of water bodies with toxic chemicals, industrial sewage, or agricultural runoff is known as:",
+                options: ["Eutrophication control", "Water pollution", "Water conservation", "Hydro-cycling"],
+                answer: "B",
+                explanationEn: "Water pollution occurs when pollutants are directly or indirectly discharged into water bodies, damaging aquatic life.",
+                explanationAm: "መርዛማ ኬሚካሎች፣ የፋብሪካ ፈሳሽ ቆሻሻዎችና የግብርና ማዳበሪያዎች ውሃ ውስጥ ሲገቡ የሚፈጠረው አደገኛ ሁኔታ የውሃ መበከል (Water pollution) ይባላል።"
+            },
+            {
+                id: 84,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "Which atmospheric phenomena are major consequences of chronic air pollution caused by suspended particles and gases?",
+                options: [
+                    "Increased soil fertility and crop yields",
+                    "Acid rain, global warming, and global dimming",
+                    "Ozone layer thickening over the equator",
+                    "High-frequency sound wave absorption"
+                ],
+                answer: "B",
+                explanationEn: "Air pollutants like greenhouse gases and particulate matter lead directly to global warming, acid rain, and global dimming.",
+                explanationAm: "የአየር ብክለት በዋናነት ለምድር ሙቀት መጨመር (Global warming)፣ ለአሲድ ዝናብ (Acid rain) እና ለብርሃን መቀነስ (Global dimming) ምክንያት ይሆናል።"
+            },
+            {
+                id: 5,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "What does the scientific term 'biodiversity' or 'biological diversity' measure?",
+                options: [
+                    "The total physical mass of all stones in an ecosystem",
+                    "The total wealth and variety of different species and habitats in a given ecosystem",
+                    "The percentage of oxygen present in local water bodies",
+                    "The speed at which trees can be logged for furniture"
+                ],
+                answer: "B",
+                explanationEn: "Biodiversity refers to the variety of life on Earth, including species richness, genetic variation, and ecosystems.",
+                explanationAm: "ባዮዳይቨርሲቲ ወይም የስነ-ህይወት ብዝሃነት የሚለካው በአንድ አካባቢ የሚገኙትን የተለያዩ የህይወት አይነቶችና መኖሪያዎቻቸውን ብዛት ነው።"
+            },
+            {
+                id: 86,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "Conserving an endangered wildlife species within its own natural habitat is referred to as:",
+                options: ["Ex-situ conservation", "In-situ conservation", "Artificial preservation", "Domestication"],
+                answer: "B",
+                explanationEn: "In-situ conservation protects species inside their natural environments (e.g., national parks and nature reserves).",
+                explanationAm: "አንድን የዱር እንስሳ በራሱ በተፈጥሮ መኖሪያው (ለምሳሌ ብሔራዊ ፓርኮች) ውስጥ የመጠበቅና የመንከባከብ ዘዴ ኢን-ሲቱ ጥበቃ (In-situ conservation) ይባላል።"
+            },
+            {
+                id: 87,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "What is the fundamental goal of sustainable natural resource management?",
+                options: [
+                    "To consume all available fossil fuels as fast as possible",
+                    "To use resources wisely to meet present needs without compromising the ability of future generations to meet theirs",
+                    "To stop all human industrial activity permanently",
+                    "To convert all natural forests into urban commercial centers"
+                ],
+                answer: "B",
+                explanationEn: "Sustainable management balances current human needs with future resource conservation to prevent environmental depletion.",
+                explanationAm: "ዘላቂ የተፈጥሮ ሀብት አጠቃቀም ማለት የአሁኑን ትውልድ ፍላጎት በማሟላት ለወደፊቱ ትውልድ ሀብቶች እንዳይጠፉ ጠብቆ ማቆየት ነው።"
+            },
+            {
+                id: 88,
+                unit: 5,
+                unitTitle: "UNIT 5",
+                category: "Ecosystem and Conservation of Natural Resources",
+                question: "Why is keeping topsoil covered with vegetation crucial for ecosystem health?",
+                options: [
+                    "It prevents wind and water from causing soil erosion.",
+                    "It turns the soil into pure sandy soil.",
+                    "It stops the nitrogen cycle completely.",
+                    "It reduces the local temperature to freezing."
+                ],
+                answer: "A",
+                explanationEn: "Plant cover absorbs impact from rain and binds the soil with roots, preventing wind and water from washing topsoil away (erosion).",
+                explanationAm: "አፈር በእፅዋት መሸፈኑ በዝናብና በንፋስ ምክንያት የሚመጣን የአፈር መሸርሸር (Erosion) ለመከላከል በጣም አስፈላጊ ነው።"
+            },
+            // UNIT 6
+            {
+                id: 89,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "The solar system consists of the Central Sun and which group of revolving celestial entities?",
+                options: [
+                    "Stars and constellations only",
+                    "Eight planets with their moons, dwarf planets, asteroids, comets, and meteors",
+                    "Galaxies and black holes",
+                    "Artificial weather satellites only"
+                ],
+                answer: "B",
+                explanationEn: "The solar system includes the central star (the Sun) and all cosmic bodies bound to it by gravity, including the eight planets, their moons, and minor objects.",
+                explanationAm: "የፀሐይ ስርዓት (Solar system) የሚገነባው ማዕከላዊቷን ፀሐይ፣ ስምንቱን ፕላኔቶች፣ ጨረቃዎችን፣ አስቴሮይዶችንና ኮሜቶችን አካቶ ነው።"
+            },
+            {
+                id: 90,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Which celestial body is located at the center of our solar system, with all planets revolving around it?",
+                options: ["The Earth", "Polaris (The Pole Star)", "The Sun", "Jupiter"],
+                answer: "C",
+                explanationEn: "The Sun sits at the center of our solar system, and all planets revolve around it in elliptical orbits.",
+                explanationAm: "የፀሐይ ስርዓት ማዕከል ፀሐይ (The Sun) ስትሆን ሁሉም ፕላኔቶች በራሳቸው ምህዋር (orbit) በእሷ ዙሪያ ይሽከረከራሉ።"
+            },
+            {
+                id: 91,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Which planet is closest to the Sun and also holds the title of the smallest planet in our solar system?",
+                options: ["Venus", "Mars", "Mercury", "Uranus"],
+                answer: "C",
+                explanationEn: "Mercury is both the closest planet to the Sun and the smallest planet in the solar system.",
+                explanationAm: "ለፀሐይ በጣም ቅርብና በፀሐይ ስርዓት ውስጥ ትንሿ ፕላኔት ሜርኩሪ (Mercury) ትባላለች።"
+            },
+            {
+                id: 92,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Which planet is the farthest from the Sun in the current solar system structure?",
+                options: ["Jupiter", "Saturn", "Neptune", "Uranus"],
+                answer: "C",
+                explanationEn: "Neptune is the eighth and farthest planet from the Sun in our solar system.",
+                explanationAm: "ከፀሐይ በጣም ርቃ የምትገኘው ስምንተኛዋ ፕላኔት ኔፕቱን (Neptune) በመባል ትታወቃለች።"
+            },
+            {
+                id: 93,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "What is the largest planet in our solar system?",
+                options: ["Saturn", "Jupiter", "Neptune", "Earth"],
+                answer: "B",
+                explanationEn: "Jupiter is the largest planet in the solar system, holding more mass than all other planets combined.",
+                explanationAm: "በፀሐይ ስርዓት ውስጥ ካሉት ፕላኔቶች ሁሉ በይዘቱ ትልቁ ፕላኔት ጁፒተር (Jupiter) ይባላል።"
+            },
+            {
+                id: 94,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Any natural celestial body that revolves around a larger planet in a regular orbit is called a:",
+                options: ["Asteroid", "Meteorite", "Natural Satellite (such as the Moon)", "Comet"],
+                answer: "C",
+                explanationEn: "A natural satellite (or moon) is a celestial body that orbits around a planet.",
+                explanationAm: "በአንድ ትልቅ ፕላኔት ዙሪያ የሚሽከረከር ማናቸውም የተፈጥሮ አካል የተፈጥሮ ሳተላይት ወይም ጨረቃ (Natural Satellite) ይባላል።"
+            },
+            {
+                id: 95,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "What are artificial satellites primarily used for by modern society?",
+                options: [
+                    "Altering the orbital path of the Moon",
+                    "Weather forecasting, long-distance communication, and remote sensing",
+                    "Igniting chemical reactions in the upper atmosphere",
+                    "Generating solar energy for the outer planets"
+                ],
+                answer: "B",
+                explanationEn: "Man-made artificial satellites are launched into orbit to transmit data for telecommunication, television signals, weather, and remote sensing.",
+                explanationAm: "ሰው ሰራሽ ሳተላይቶች በዋናነት ለአየር ሁኔታ ትንበያ፣ ለርቀት መረጃ መቀበያ (Remote sensing) እና ለኮሙኒኬሽን ያገለግላሉ።"
+            },
+            {
+                id: 96,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Which planet appears distinctly reddish in the night sky due to iron-rich rocks on its surface?",
+                options: ["Venus", "Mars", "Mercury", "Saturn"],
+                answer: "B",
+                explanationEn: "Mars is often called the 'Red Planet' because iron oxide (rust) on its surface gives it a reddish appearance.",
+                explanationAm: "ማርስ (Mars) በላዩ ላይ ባለው ከፍተኛ የብረት ኦክሳይድ ይዘት ምክንያት ቀይ ሆኖ ስለሚታይ 'ቀዩ ፕላኔት' በመባል ይታወቃል።"
+            },
+            {
+                id: 97,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Between which two planetary orbits is the asteroid belt located within our solar system?",
+                options: [
+                    "Between Earth and Mars",
+                    "Between Mars and Jupiter",
+                    "Between Jupiter and Saturn",
+                    "Between Venus and Earth"
+                ],
+                answer: "B",
+                explanationEn: "The asteroid belt is a region between the orbits of Mars and Jupiter containing millions of rocky asteroids.",
+                explanationAm: "የአስቴሮይድ ክምችት (Asteroid belt) የሚገኘው በማርስና በጁፒተር ምህዋሮች መካከል ባለው ሰፊ ክፍተት ውስጥ ነው።"
+            },
+            {
+                id: 98,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "What is the second-largest planet in the solar system, famous for its extensive ring system?",
+                options: ["Uranus", "Neptune", "Saturn", "Jupiter"],
+                answer: "C",
+                explanationEn: "Saturn is the second-largest planet and is highly recognized for its visible and majestic rings made of ice and rock.",
+                explanationAm: "ሁለተኛው ትልቁ ፕላኔትና በዙሪያው ባሉት ውብ ቀለበቶች የሚታወቀው ፕላኔት ሳተርን (Saturn) ይባላል።"
+            },
+            {
+                id: 99,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Small heavenly bodies that are made of ice and dust and revolve around the Sun in highly elliptical orbits, often developing a visible tail, are called:",
+                options: ["Comets", "Asteroids", "Meteors", "Satellites"],
+                answer: "A",
+                explanationEn: "Comets are icy bodies that warm up and release gases when passing close to the Sun, forming a visible glowing tail.",
+                explanationAm: "ከበረዶና ከአቧራ የተሰሩና በፀሐይ አቅራቢያ ሲያልፉ የሚተኑ ረጅም ጭራ የሚመስል ቅርጽ የሚፈጥሩት አካላት ኮሜቶች (Comets) ይባላሉ።"
+            },
+            {
+                id: 100,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "What is the difference between a meteor and a meteorite?",
+                options: [
+                    "Meteors are larger than meteorites.",
+                    "A meteor burns up completely in the atmosphere, while a meteorite survives the friction heat and strikes the Earth's surface.",
+                    "Meteors originate from outside the solar system.",
+                    "Meteorites are commonly known as constellations."
+                ],
+                answer: "B",
+                explanationEn: "Meteors are space debris that burn up in the Earth's atmosphere, whereas meteorites are large enough to survive the atmospheric entry and hit the ground.",
+                explanationAm: "ሜቴዎር (Meteor) በምድር ከባቢ አየር ውስጥ ሙሉ በሙሉ የሚቃጠል ሲሆን፤ ሜቴዎራይት (Meteorite) ግን ሳይቃጠል ተርፎ ምድርን የሚመታ ነው።"
+            },
+            {
+                id: 101,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Which historical astronomer constructed a telescope in 1609 and discovered the four large moons of Jupiter?",
+                options: ["John Dalton", "Aristotle", "Galileo Galilei", "Democritus"],
+                answer: "C",
+                explanationEn: "Galileo Galilei was the Italian scientist who first pointed a telescope at Jupiter in 1610, discovering its four largest moons.",
+                explanationAm: "በ 1609 ዓ.ም ቴሌስኮፕ ሰርቶ በመጠቀም የጁፒተርን አራት ታላላቅ ጨረቃዎች ያገኘው ሳይንቲስት ጋሊልዮ ጋሊሊ (Galileo Galilei) ነው።"
+            },
+            {
+                id: 102,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Pluto is no longer classified as a standard planet; instead, it is categorized as a:",
+                options: ["Comet", "Asteroid", "Dwarf planet", "Natural moon"],
+                answer: "C",
+                explanationEn: "The IAU reclassified Pluto as a dwarf planet in 2006 because it has not cleared its neighboring orbit of other objects.",
+                explanationAm: "ፕሉቶ (Pluto) አሁን ላይ እንደ መደበኛ ፕላኔት አይቆጠርም፤ ይልቁንም ድንክ ፕላኔት (Dwarf planet) ተብሎ ይመደባል።"
+            },
+            {
+                id: 103,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "Why is the Earth considered unique among all known planets in the solar system?",
+                options: [
+                    "It is the only planet that revolves around the Sun.",
+                    "It is the only planet known to host and support life due to its suitable climate, liquid water, and atmosphere.",
+                    "It has the longest orbital revolution time.",
+                    "It lacks a magnetic field."
+                ],
+                answer: "B",
+                explanationEn: "The Earth has conditions suitable for life: liquid water, an oxygen-rich atmosphere, and a moderate temperature range due to its distance from the Sun.",
+                explanationAm: "ምድር ህይወት ላላቸው ነገሮች ተስማሚ የአየር ንብረት፣ ፈሳሽ ውሃና ከባቢ አየር ስላላት በፀሐይ ስርዓት ውስጥ ብቸኛዋ ልዩ ፕላኔት ያደርጋታል።"
+            },
+            {
+                id: 104,
+                unit: 6,
+                unitTitle: "UNIT 6",
+                category: "The Solar System",
+                question: "What protective layer in the Earth's atmosphere blocks harmful ultraviolet rays from the Sun, making life possible?",
+                options: ["Carbon dioxide layer", "Ozone layer", "Nitrogen blanket", "Hydrogen sink"],
+                answer: "B",
+                explanationEn: "The ozone layer (O₃) in the stratosphere absorbs the majority of the Sun's harmful ultraviolet (UV) radiation.",
+                explanationAm: "ከፀሐይ የሚመጡትን ጎጂ ጨረሮች (UV) በመከላከል ምድርን የሚጠብቃት በከባቢ አየር ውስጥ የሚገኘው የኦዞን ንጣፍ (Ozone layer) ነው።"
+            },
+            // UNIT 7
+            {
+                id: 105,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "When light waves bounce off a smooth, polished surface, the phenomenon is called:",
+                options: ["Refraction", "Reflection", "Dispersion", "Convection"],
+                answer: "B",
+                explanationEn: "Reflection is the bouncing back of light waves when they strike a boundary or smooth surface.",
+                explanationAm: "የብርሃን ጨረር በአንድ ለስላሳና በሚያንፀባርቅ ገጽ ላይ ሲያርፍ ተመልሶ የሚመጣበት ክስተት የብርሃን ነፀብራቅ (Reflection) ይባላል።"
+            },
+            {
+                id: 106,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "The bending of light as it passes obliquely from one transparent medium (like air) into another (like water or glass) is called:",
+                options: ["Reflection", "Refraction", "Absorption", "Magnetism"],
+                answer: "B",
+                explanationEn: "Refraction is the bending of light caused by a change in its speed as it moves from one medium into another.",
+                explanationAm: "የብርሃን ጨረር ከአንድ አስተላላፊ አካል ወደ ሌላ ሲያልፍ የሚሰራው መተጣጠፍ ወይም አቅጣጫ መለወጥ የብርሃን መሳሳት (Refraction) ይባላል።"
+            },
+            {
+                id: 107,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "When white sunlight passes through a glass prism, it splits into a spectrum of distinct colors. This phenomenon is known as:",
+                options: ["Total internal reflection", "Dispersion of light", "Thermal conduction", "Echo formation"],
+                answer: "B",
+                explanationEn: "Dispersion is the separation of white light into its constituent spectral colors when passing through a prism due to different refractive indices.",
+                explanationAm: "ነጭ የፀሐይ ብርሃን በፕሪዝም (Prism) ውስጥ ሲያልፍ ወደ ሰባቱ ቀለማት የመከፋፈል ሂደቱ ብርሃን መበተን (Dispersion) በመባል ይታወቃል።"
+            },
+            {
+                id: 108,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "A rainbow is formed in the sky due to a combination of which light phenomena inside water droplets?",
+                options: [
+                    "Conduction, convection, and radiation",
+                    "Reflection, refraction, and dispersion",
+                    "Magnetism, induction, and absorption",
+                    "Current, voltage, and resistance"
+                ],
+                answer: "B",
+                explanationEn: "Rainbows are formed because atmospheric water droplets refract, disperse, and internally reflect sunlight.",
+                explanationAm: "ቀስተ ደመና (Rainbow) የሚፈጠረው የፀሐይ ብርሃን በዝናብ ጠብታዎች ውስጥ ሲያልፍ በመሳሳት (refract)፣ በመበተን (disperse) እና በመንፀባረቁ (reflect) ምክንያት ነው።"
+            },
+            {
+                id: 109,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "Sound is scientifically classified as a form of energy that travels as a:",
+                options: [
+                    "Electromagnetic wave through a vacuum",
+                    "Mechanical wave produced by vibrating objects",
+                    "Flow of chemical organic compounds",
+                    "High-temperature radioactive ray"
+                ],
+                answer: "B",
+                explanationEn: "Sound is a mechanical wave produced by vibrations that requires a material medium to propagate.",
+                explanationAm: "ድምፅ (Sound) የአካል ንዝረት በሚፈጥረው ሜካኒካዊ ሞገድ አማካኝነት በአስተላላፊ አካላት ውስጥ የሚጓዝ የሃይል አይነት ነው።"
+            },
+            {
+                id: 110,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "Compare the speed of sound waves as they travel through solids, liquids, and gases. Which relationship is correct?",
+                options: [
+                    "Speed in gas > Speed in liquid > Speed in solid",
+                    "Speed in solid > Speed in liquid > Speed in gas",
+                    "Speed in liquid > Speed in gas > Speed in solid",
+                    "Sound travels at identical speeds through all states of matter."
+                ],
+                answer: "B",
+                explanationEn: "Sound travels fastest in solids because the particles are closely packed, enabling rapid vibration transfer, and slowest in gases.",
+                explanationAm: "ድምፅ ቅንጣቶቻቸው በጣም በተጠጋጉ ጠጣር ነገሮች (Solids) ውስጥ ፈጣን ሲሆን፤ በጋዞች ውስጥ ደግሞ በጣም አዝጋሚ ጉዞ ያደርጋል።"
+            },
+            {
+                id: 111,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "A repeated sound that is caused by the distinct reflection of sound waves from a distant hard surface is called an:",
+                options: ["Index of refraction", "Echo", "Interference", "Pitch adjustment"],
+                answer: "B",
+                explanationEn: "An echo is a reflection of sound that reaches the listener shortly after the direct sound, caused by bouncing off distant obstacles.",
+                explanationAm: "ድምፅ ከተራራ ወይም ከግድግዳ ጋር ተጋጭቶ ሲመለስ የሚፈጠረው የድምፅ ድግግሞሽ ማሚቶ (Echo) ይባላል።"
+            },
+            {
+                id: 112,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "Heat energy naturally and spontaneously flows between two bodies in what direction?",
+                options: [
+                    "From a body at a lower temperature to one at a higher temperature",
+                    "From a body at a higher temperature to one at a lower temperature",
+                    "Only through an absolute vacuum medium",
+                    "Independent of the temperature values"
+                ],
+                answer: "B",
+                explanationEn: "Heat is thermal energy in transit, which naturally flows from a high-temperature body to a low-temperature body until thermal equilibrium is reached.",
+                explanationAm: "የሙቀት ሃይል በተፈጥሮው ከፍተኛ ሙቀት ካለው አካል ወደ ዝቅተኛ ሙቀት ወዳለው አካል በራሱ ጊዜ ይፈስሳል።"
+            },
+            {
+                id: 113,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "What mode of heat transfer involves the movement of the actual warmed fluid (liquid or gas) itself from hotter regions to cooler regions?",
+                options: ["Conduction", "Convection", "Radiation", "Insulation"],
+                answer: "B",
+                explanationEn: "Convection is the heat transfer mechanism in fluids (liquids and gases) via bulk movement of hot and cold currents.",
+                explanationAm: "በፈሳሾችና በጋዞች ውስጥ የሞቀው አካል ራሱ ወደላይ በመነሳትና ቀዝቃዛው ወደታች በመውረድ ሙቀትን የሚያስተላልፍበት መንገድ ኮንቬክሽን (Convection) ይባላል።"
+            },
+            {
+                id: 114,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "How does thermal energy from the Sun reach the Earth across the empty vacuum of space?",
+                options: [
+                    "Through molecular conduction",
+                    "Through fluid convection currents",
+                    "Through thermal radiation, which requires no material medium",
+                    "By traveling along magnetic circuit lines"
+                ],
+                answer: "C",
+                explanationEn: "Radiation is the transfer of heat by electromagnetic waves, which can travel through a vacuum (like outer space).",
+                explanationAm: "የፀሐይ ሙቀት ምንም አይነት አስተላላፊ ቁስ በሌለበት ባዶ ጠፈር ውስጥ አልፎ ምድር ላይ የሚደርሰው በጨረር (Radiation) አማካኝነት ነው።"
+            },
+            {
+                id: 115,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "A continuous, closed loop or pathway through which electric charges can flow is called an:",
+                options: ["Electric circuit", "Magnetic pole", "Prism spectrum", "Trophic path"],
+                answer: "A",
+                explanationEn: "An electric circuit is a closed conducting path through which electric current can continuously flow.",
+                explanationAm: "የኤሌክትሪክ ቻርጅ ያለማቋረጥ የሚፈስበት የተዘጋ የትቦ መንገድ ወይም መስመር ኤሌክትሪክ ሰርኪዩት (Electric circuit) ይባላል።"
+            },
+            {
+                id: 116,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "What are the four basic components required to construct a simple functional electric circuit?",
+                options: [
+                    "A prism, a magnet, a battery, and a switch",
+                    "An electric source (cell), conducting wires, a switch, and a load (lamp)",
+                    "Hydrocarbons, an acid, a base, and a salt",
+                    "An epidermis, a dermis, a bone, and a muscle"
+                ],
+                answer: "B",
+                explanationEn: "A basic circuit requires a source (battery), conductors (wires), a control device (switch), and an output load (bulb).",
+                explanationAm: "አንድ ቀላል ሰርኪዩት ለመስራት የኤሌክትሪክ ምንጭ (ባትሪ)፣ አስተላላፊ ሽቦ (Wire)፣ ማብሪያ ማጥፊያ (Switch) እና አምፑል (Load) ያስፈልጋል።"
+            },
+            {
+                id: 117,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "When an electric switch is turned to the 'OFF' position, what happens to the circuit and the current flow?",
+                options: [
+                    "The circuit is closed, allowing current to flow freely.",
+                    "The circuit is open, creating a break that stops the flow of current.",
+                    "The current reverses its directional polarity.",
+                    "The source battery recharges automatically."
+                ],
+                answer: "B",
+                explanationEn: "Turning a switch 'OFF' breaks the circuit's continuity, making it an 'open circuit' through which current cannot flow.",
+                explanationAm: "የኤሌክትሪክ ማብሪያ ማጥፊያው ሲጠፋ (OFF ሲሆን) ሰርኪዩቱ ክፍት (Open circuit) ስለሚሆን የኤሌክትሪክ ፍሰቱ ይቋረጣል።"
+            },
+            {
+                id: 118,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "Materials that permit electric currents to pass through them easily are classified as:",
+                options: ["Insulators", "Conductors", "Magnets", "Refractors"],
+                answer: "B",
+                explanationEn: "Conductors have free electrons that allow electrical charges to flow through them easily.",
+                explanationAm: "የኤሌክትሪክ ፍሰትን በቀላሉ በውስጣቸው የሚያስተላልፉ ቁሶች ኮንዳክተሮች (Conductors) ተብለው ይጠራሉ።"
+            },
+            {
+                id: 119,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "Natural or artificial magnets have the physical property of attracting which types of metals?",
+                options: [
+                    "Copper, aluminum, and gold",
+                    "Iron, cobalt, and nickel",
+                    "Zinc, magnesium, and sodium",
+                    "Calcium, potassium, and lead"
+                ],
+                answer: "B",
+                explanationEn: "Magnets possess the physical property of attracting magnetic metals, primarily iron, cobalt, and nickel.",
+                explanationAm: "ማግኔቶች እንደ ብረት (Iron)፣ ኮባልት (Cobalt) እና ኒኬል (Nickel) የመሳሰሉትን ማግኔታዊ ብረቶች የመሳብ ተፈጥሮአዊ ባህሪ አላቸው።"
+            },
+            {
+                id: 120,
+                unit: 7,
+                unitTitle: "UNIT 7",
+                category: "Physical Phenomena in the Surrounding",
+                question: "Where is the attractive magnetic power of a standard bar magnet at its absolute maximum?",
+                options: [
+                    "Exactly at the center point of the bar",
+                    "Distributed completely evenly across the entire surface",
+                    "At the two distinct magnetic regions called the poles",
+                    "Only along the interior atomic core"
+                ],
+                answer: "C",
+                explanationEn: "The attractive forces of a magnet are most concentrated at its ends, known as the North and South magnetic poles.",
+                explanationAm: "የአንድ ማግኔት የመሳብ ሃይል ከፍተኛ ሆኖ የሚገኘው በሁለቱ ጫፎቹ ወይም ዋልታዎቹ (Poles) ላይ ነው።"
+            }
+        ];
+
+        // Core App State Configuration
+        let studentName = "";
+        let studentId = "";
+        let currentIndex = 0;
+        let selectedAnswers = {}; // { questionId: 'A' | 'B' | 'C' | 'D' }
+        let skippedQuestions = new Set();
+        let databaseRecords = []; // Simulate attempts database locally
+
+        // Synthesize Voices configuration (British Narrator)
+        let speechSynth = window.speechSynthesis;
+        let currentUtterance = null;
+        let isSpeaking = false;
+
+        // Render Question Grid Navigator on startup
+        function initGridNavigator() {
+            const gridContainer = document.getElementById('navigator-grid');
+            gridContainer.innerHTML = '';
+            for(let i = 0; i < quizData.length; i++) {
+                const cell = document.createElement('button');
+                cell.id = `grid-cell-${i}`;
+                cell.className = "w-10 h-10 rounded-lg text-xs font-bold transition-all border border-slate-200 bg-white hover:bg-slate-50 text-slate-600";
+                cell.textContent = i + 1;
+                cell.onclick = () => jumpToQuestion(i);
+                gridContainer.appendChild(cell);
+            }
+            updateGridHighlights();
+        }
+
+        // Active State UI highlights
+        function updateGridHighlights() {
+            for(let i = 0; i < quizData.length; i++) {
+                const cell = document.getElementById(`grid-cell-${i}`);
+                if (!cell) continue;
+
+                // Reset
+                cell.className = "w-10 h-10 rounded-lg text-xs font-bold transition-all border";
+
+                if (i === currentIndex) {
+                    cell.className += " border-indigo-600 bg-indigo-50 text-indigo-700 ring-2 ring-indigo-100";
+                } else if (selectedAnswers[quizData[i].id]) {
+                    const chosen = selectedAnswers[quizData[i].id];
+                    const correctAns = quizData[i].answer;
+                    if (chosen === correctAns) {
+                        cell.className += " border-emerald-500 bg-emerald-50 text-emerald-700";
+                    } else {
+                        cell.className += " border-red-500 bg-red-50 text-red-700";
+                    }
+                } else if (skippedQuestions.has(quizData[i].id)) {
+                    cell.className += " border-slate-300 bg-slate-100 text-slate-500";
+                } else {
+                    cell.className += " border-slate-200 bg-white hover:bg-slate-50 text-slate-600";
+                }
+            }
+        }
+
+        // Entry point Form Submit
+        function startQuiz(e) {
+            e.preventDefault();
+            studentName = document.getElementById('student-name').value.trim();
+            studentId = document.getElementById('student-id').value.trim();
+
+            if(!studentName || !studentId) return;
+
+            // UI updates
+            document.getElementById('user-display-name').textContent = studentName;
+            document.getElementById('user-display-id').textContent = `ID: ${studentId}`;
+            
+            document.getElementById('identification-screen').classList.add('hidden');
+            document.getElementById('quiz-dashboard').classList.remove('hidden');
+            document.getElementById('quiz-header-status').classList.remove('hidden');
+
+            initGridNavigator();
+            renderQuestion();
+        }
+
+        // Render current Question Detail
+        function renderQuestion() {
+            // Stop speech if running
+            stopSpeech();
+
+            const questionObj = quizData[currentIndex];
+
+            // Header indicators
+            document.getElementById('current-index-num').textContent = currentIndex + 1;
+            document.getElementById('unit-title').textContent = `UNIT ${questionObj.unit}`;
+            document.getElementById('category-tag').textContent = questionObj.category;
+            document.getElementById('question-text').textContent = questionObj.question;
+
+            // Generate options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const prefixMapping = ['A', 'B', 'C', 'D'];
+            const chosenAnswer = selectedAnswers[questionObj.id];
+
+            questionObj.options.forEach((opt, idx) => {
+                const optPrefix = prefixMapping[idx];
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 transition-all flex items-center space-x-3 group";
+                btn.id = `opt-${optPrefix}`;
+                btn.onclick = () => selectOption(optPrefix);
+
+                // Option Circle index
+                const badge = document.createElement('span');
+                badge.className = "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs bg-slate-100 text-slate-500 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors";
+                badge.id = `opt-badge-${optPrefix}`;
+                badge.textContent = optPrefix;
+
+                const text = document.createElement('span');
+                text.className = "text-sm font-semibold text-slate-700 leading-snug";
+                text.textContent = opt;
+
+                btn.appendChild(badge);
+                btn.appendChild(text);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Highlight state if already answered
+            const explanationPanel = document.getElementById('explanation-panel');
+            if (chosenAnswer) {
+                disableOptions();
+                highlightAnswerStates(chosenAnswer, questionObj.answer);
+                explanationPanel.classList.remove('hidden');
+                document.getElementById('explanation-en').textContent = questionObj.explanationEn;
+                document.getElementById('explanation-am').textContent = questionObj.explanationAm;
+            } else {
+                explanationPanel.classList.add('hidden');
+            }
+
+            // Update navigation Buttons
+            document.getElementById('back-btn').disabled = (currentIndex === 0);
+            
+            if (currentIndex === quizData.length - 1) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('skip-btn').classList.add('hidden');
+                document.getElementById('submit-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('skip-btn').classList.remove('hidden');
+                document.getElementById('submit-btn').classList.add('hidden');
+            }
+
+            updateCounters();
+            updateGridHighlights();
+        }
+
+        // Choice Selected handler
+        function selectOption(optPrefix) {
+            const questionObj = quizData[currentIndex];
+            if (selectedAnswers[questionObj.id]) return; // locked
+
+            selectedAnswers[questionObj.id] = optPrefix;
+            skippedQuestions.delete(questionObj.id);
+
+            // instant feedback
+            disableOptions();
+            highlightAnswerStates(optPrefix, questionObj.answer);
+
+            // Reveal explanation
+            const explanationPanel = document.getElementById('explanation-panel');
+            explanationPanel.classList.remove('hidden');
+            document.getElementById('explanation-en').textContent = questionObj.explanationEn;
+            document.getElementById('explanation-am').textContent = questionObj.explanationAm;
+
+            // speak description automatically on choice selection
+            speakExplanation(optPrefix === questionObj.answer);
+
+            updateCounters();
+            updateGridHighlights();
+        }
+
+        function highlightAnswerStates(selected, correct) {
+            const prefixes = ['A', 'B', 'C', 'D'];
+            prefixes.forEach(p => {
+                const optBtn = document.getElementById(`opt-${p}`);
+                const badge = document.getElementById(`opt-badge-${p}`);
+                if (!optBtn) return;
+
+                if (p === correct) {
+                    optBtn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/50 flex items-center space-x-3 correct-glow transition-all";
+                    badge.className = "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs bg-emerald-500 text-white";
+                } else if (p === selected && selected !== correct) {
+                    optBtn.className = "w-full text-left p-4 rounded-xl border-2 border-red-500 bg-red-50/50 flex items-center space-x-3 incorrect-glow transition-all";
+                    badge.className = "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs bg-red-500 text-white";
+                } else {
+                    optBtn.className = "w-full text-left p-4 rounded-xl border border-slate-200 bg-white opacity-60 flex items-center space-x-3 transition-all";
+                    badge.className = "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs bg-slate-100 text-slate-500";
+                }
+            });
+        }
+
+        function disableOptions() {
+            const prefixes = ['A', 'B', 'C', 'D'];
+            prefixes.forEach(p => {
+                const optBtn = document.getElementById(`opt-${p}`);
+                if (optBtn) {
+                    optBtn.disabled = true;
+                    optBtn.classList.remove('hover:bg-slate-50');
+                }
+            });
+        }
+
+        // Nav logic
+        function jumpToQuestion(idx) {
+            if (idx >= 0 && idx < quizData.length) {
+                currentIndex = idx;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function skipQuestion() {
+            const currentQ = quizData[currentIndex];
+            if (!selectedAnswers[currentQ.id]) {
+                skippedQuestions.add(currentQ.id);
+            }
+            nextQuestion();
+        }
+
+        // UI Counters update
+        function updateCounters() {
+            const answeredCount = Object.keys(selectedAnswers).length;
+            const skippedCount = skippedQuestions.size;
+
+            document.getElementById('answered-counter').textContent = answeredCount;
+            document.getElementById('skipped-counter').textContent = skippedCount;
+            document.getElementById('navigator-answered').textContent = `${answeredCount}/${quizData.length}`;
+        }
+
+        // Text to Speech (British Narrator)
+        function toggleNarrator() {
+            if (isSpeaking) {
+                stopSpeech();
+            } else {
+                speakQuestion();
+            }
+        }
+
+        function speakQuestion() {
+            if (!speechSynth) return;
+            const questionObj = quizData[currentIndex];
+            
+            // Build continuous string
+            let textToSpeak = `Question number ${currentIndex + 1}. ${questionObj.question}. `;
+            textToSpeak += `Option A, ${questionObj.options[0]}. `;
+            textToSpeak += `Option B, ${questionObj.options[1]}. `;
+            textToSpeak += `Option C, ${questionObj.options[2]}. `;
+            textToSpeak += `Option D, ${questionObj.options[3]}. `;
+
+            currentUtterance = new SpeechSynthesisUtterance(textToSpeak);
+            setBritishVoice(currentUtterance);
+
+            currentUtterance.onstart = () => {
+                isSpeaking = true;
+                document.getElementById('narrator-btn').classList.add('bg-indigo-600', 'text-white');
+                document.getElementById('narrator-btn').classList.remove('bg-slate-50', 'text-indigo-600');
+            };
+
+            currentUtterance.onend = () => {
+                isSpeaking = false;
+                document.getElementById('narrator-btn').classList.remove('bg-indigo-600', 'text-white');
+                document.getElementById('narrator-btn').classList.add('bg-slate-50', 'text-indigo-600');
+            };
+
+            currentUtterance.onerror = () => {
+                isSpeaking = false;
+                document.getElementById('narrator-btn').classList.remove('bg-indigo-600', 'text-white');
+                document.getElementById('narrator-btn').classList.add('bg-slate-50', 'text-indigo-600');
+            };
+
+            speechSynth.speak(currentUtterance);
+        }
+
+        function speakExplanation(isCorrect) {
+            if (!speechSynth) return;
+            const questionObj = quizData[currentIndex];
+
+            let explanationText = isCorrect ? "That is correct! " : "That is incorrect. ";
+            explanationText += `The correct answer is Option ${questionObj.answer}. Here is the explanation: ${questionObj.explanationEn}`;
+
+            currentUtterance = new SpeechSynthesisUtterance(explanationText);
+            setBritishVoice(currentUtterance);
+
+            speechSynth.speak(currentUtterance);
+        }
+
+        function setBritishVoice(utterance) {
+            // Find a British English voice
+            const voices = speechSynth.getVoices();
+            const ukVoice = voices.find(voice => voice.lang.includes('en-GB') || voice.lang.includes('en_GB'));
+            if (ukVoice) {
+                utterance.voice = ukVoice;
+            }
+            utterance.rate = 0.95; // Clear reading speed
+        }
+
+        function stopSpeech() {
+            if (speechSynth && speechSynth.speaking) {
+                speechSynth.cancel();
+            }
+            isSpeaking = false;
+            const navBtn = document.getElementById('narrator-btn');
+            if (navBtn) {
+                navBtn.classList.remove('bg-indigo-600', 'text-white');
+                navBtn.classList.add('bg-slate-50', 'text-indigo-600');
+            }
+        }
+
+        // Confirm submission modal
+        function showFinalSubmissionModal() {
+            const answeredCount = Object.keys(selectedAnswers).length;
+            const skippedCount = skippedQuestions.size;
+
+            document.getElementById('modal-answered').textContent = `${answeredCount}/${quizData.length}`;
+            document.getElementById('modal-skipped').textContent = skippedCount;
+
+            document.getElementById('submit-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeSubmitConfirmModal() {
+            document.getElementById('submit-confirm-modal').classList.add('hidden');
+        }
+
+        // Final score calculation
+        function finalizeQuizSubmission() {
+            closeSubmitConfirmModal();
+            stopSpeech();
+
+            let score = 0;
+            quizData.forEach(q => {
+                if (selectedAnswers[q.id] === q.answer) {
+                    score++;
+                }
+            });
+
+            // Log attempt in memory
+            const record = {
+                name: studentName,
+                id: studentId,
+                score: score,
+                date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+            };
+            databaseRecords.push(record);
+
+            // Populate dashboard
+            document.getElementById('final-score-display').textContent = score;
+
+            // Categorized performance diagnostics
+            calculateSubjectBreakdown();
+
+            // Screen switch
+            document.getElementById('quiz-dashboard').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            document.getElementById('quiz-header-status').classList.add('hidden');
+        }
+
+        function calculateSubjectBreakdown() {
+            const units = {
+                1: { title: "Unit 1: Basics of Scientific Investigation", correct: 0, total: 0 },
+                2: { title: "Unit 2: Composition of Matter", correct: 0, total: 0 },
+                3: { title: "Unit 3: Classification of Compounds", correct: 0, total: 0 },
+                4: { title: "Unit 4: Human Body Systems and Health", correct: 0, total: 0 },
+                5: { title: "Unit 5: Ecosystem & Resource Conservation", correct: 0, total: 0 },
+                6: { title: "Unit 6: The Solar System", correct: 0, total: 0 },
+                7: { title: "Unit 7: Physical Phenomena in Surrounding", correct: 0, total: 0 }
+            };
+
+            quizData.forEach(q => {
+                const u = q.unit;
+                if (units[u]) {
+                    units[u].total++;
+                    if (selectedAnswers[q.id] === q.answer) {
+                        units[u].correct++;
+                    }
+                }
+            });
+
+            const container = document.getElementById('unit-breakdown-container');
+            container.innerHTML = '';
+
+            Object.keys(units).forEach(key => {
+                const entry = units[key];
+                const percentage = Math.round((entry.correct / entry.total) * 100) || 0;
+                
+                let ringColor = "bg-indigo-600";
+                let badgeStyle = "bg-indigo-50 text-indigo-700";
+                if (percentage >= 85) {
+                    ringColor = "bg-emerald-500";
+                    badgeStyle = "bg-emerald-50 text-emerald-700";
+                } else if (percentage < 50) {
+                    ringColor = "bg-rose-500";
+                    badgeStyle = "bg-rose-50 text-rose-700";
+                }
+
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-2xl border border-slate-100 bg-slate-50 flex flex-col justify-between space-y-3";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold text-slate-800 leading-tight">${entry.title}</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full ${badgeStyle}">${percentage}%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="${ringColor} h-full" style="width: ${percentage}%"></div>
+                    </div>
+                    <span class="text-[10px] font-semibold text-slate-400 block">${entry.correct} correct out of ${entry.total}</span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Email Submission triggers standard client mail flow
+        function submitViaEmail() {
+            let score = 0;
+            quizData.forEach(q => {
+                if (selectedAnswers[q.id] === q.answer) {
+                    score++;
+                }
+            });
+
+            const emailAddress = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Grade 8 General Science Quiz Result - ${studentName}`);
+            
+            let bodyText = `STUDENT IDENTITY CARD\n`;
+            bodyText += `----------------------------------------\n`;
+            bodyText += `Name: ${studentName}\n`;
+            bodyText += `Student ID / Roll No: ${studentId}\n`;
+            bodyText += `Date of Completion: ${new Date().toLocaleString()}\n`;
+            bodyText += `Final Quiz Score: ${score} / 120 (${Math.round((score/120)*100)}%)\n\n`;
+            bodyText += `UNIT BREAKDOWN SUMMARY\n`;
+            bodyText += `----------------------------------------\n`;
+            
+            // Calculate units breakdown text
+            const units = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
+            const unitTotals = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
+            quizData.forEach(q => {
+                unitTotals[q.unit]++;
+                if (selectedAnswers[q.id] === q.answer) {
+                    units[q.unit]++;
+                }
+            });
+
+            bodyText += `Unit 1: Basics of Scientific Investigation: ${units[1]} / ${unitTotals[1]} correct\n`;
+            bodyText += `Unit 2: Composition of Matter: ${units[2]} / ${unitTotals[2]} correct\n`;
+            bodyText += `Unit 3: Classification of Compounds: ${units[3]} / ${unitTotals[3]} correct\n`;
+            bodyText += `Unit 4: Human Body Systems and Health: ${units[4]} / ${unitTotals[4]} correct\n`;
+            bodyText += `Unit 5: Ecosystem and Conservation: ${units[5]} / ${unitTotals[5]} correct\n`;
+            bodyText += `Unit 6: The Solar System: ${units[6]} / ${unitTotals[6]} correct\n`;
+            bodyText += `Unit 7: Physical Phenomena in the Surrounding: ${units[7]} / ${unitTotals[7]} correct\n\n`;
+            
+            bodyText += `Detailed Question Log available on teacher system console.`;
+
+            window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+        }
+
+        // Teacher dashboard console logic
+        function viewTeacherPanel() {
+            // calculated aggregates
+            const numAttempts = databaseRecords.length;
+            document.getElementById('admin-total-attempts').textContent = numAttempts;
+
+            let highest = 0;
+            let sum = 0;
+            databaseRecords.forEach(rec => {
+                sum += rec.score;
+                if (rec.score > highest) highest = rec.score;
+            });
+
+            const avg = numAttempts > 0 ? Math.round(sum / numAttempts) : 0;
+            document.getElementById('admin-avg-score').textContent = `${avg}/120`;
+            document.getElementById('admin-high-score').textContent = `${highest}/120`;
+
+            // populate table body
+            const tBody = document.getElementById('admin-log-table-body');
+            tBody.innerHTML = '';
+
+            if (databaseRecords.length === 0) {
+                tBody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400 italic">No score records loaded yet. Attempts register here immediately upon quiz completion.</td></tr>`;
+            } else {
+                databaseRecords.forEach(rec => {
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-slate-50 transition-colors";
+                    row.innerHTML = `
+                        <td class="p-3 text-slate-950 font-bold">${rec.name}</td>
+                        <td class="p-3 text-slate-500 font-mono">${rec.id}</td>
+                        <td class="p-3 font-extrabold text-indigo-600">${rec.score}/120</td>
+                        <td class="p-3 text-right text-slate-400 text-[11px]">${rec.date}</td>
+                    `;
+                    tBody.appendChild(row);
+                });
+            }
+
+            document.getElementById('teacher-dashboard-modal').classList.remove('hidden');
+        }
+
+        function closeTeacherPanel() {
+            document.getElementById('teacher-dashboard-modal').classList.add('hidden');
+        }
+
+        // Initialize voices on system loads
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = () => {
+                speechSynth.getVoices();
+            };
+        }
+    </script>
+</body>
+</html>
